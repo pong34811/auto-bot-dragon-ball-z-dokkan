@@ -17,6 +17,15 @@ Auto-play helper for Dragon Ball Z Dokkan Battle running on WSA-Next (Android 15
 | `auto.py` | plays the stage that is open now: closes popups, picks fork arrows, attacks; stops when out of a stage |
 | `campaign.py` | opens the next story stage and runs `auto.py` (WIP: Start button detection not working yet) |
 | `tpl_item.png`, `tpl_phase.png` | image templates for "in stage" and "battle" detection |
+| `zawaken.py` | trains a unit to max and Z-Awakens |
+| `sa_up.py` | levels Super ATK with duplicate cards |
+| `hipo_routes.py`, `hipo_all.py` | unlock Hidden Potential routes |
+| `hipo_activate.py` | activates available Hidden Potential nodes |
+| `dokkan_awaken.py` | Dokkan Awakening helper |
+
+## Skill guide
+
+See [`skills/dokkan-beginner-quests/SKILL.md`](skills/dokkan-beginner-quests/SKILL.md) for the safe Beginner-mission workflow, prerequisites, commands, and verification steps.
 
 Examples:
 ```
