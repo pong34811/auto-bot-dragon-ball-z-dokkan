@@ -2,6 +2,8 @@
 
 Auto-play helper for Dragon Ball Z Dokkan Battle running on WSA-Next (Android 15 for Windows), driven through adb.
 
+Current version: **v0.2.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
+
 ## Setup
 1. Turn on adb (localhost only): `"C:\Program Files\WSA-Next\WSA-Next.exe" developer-mode on`
    - Do not open `WsaSettings.exe` directly: it fails with a `VCRUNTIME140_APP.dll` error.

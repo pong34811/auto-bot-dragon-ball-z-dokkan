@@ -1,7 +1,7 @@
 ---
 name: dokkan-beginner-quests
 description: Clear Dokkan Beginner-board missions safely on WSA.
-version: 0.1.0
+version: 0.2.0
 author: Warit (pong34811), Hermes Agent
 license: MIT
 platforms: [windows]
@@ -40,8 +40,10 @@ py -3.13 sa_up.py pick X Y
 py -3.13 sa_up.py feed X Y
 py -3.13 sa_up.py go
 py -3.13 hipo_routes.py 1 2 3 4
+py -3.13 hipo_all.py X Y [X Y ...]
 py -3.13 hipo_activate.py X Y [X Y ...]
 py -3.13 dokkan_awaken.py X Y
+py -3.13 campaign.py 3        # WIP: Start button detection unreliable
 ```
 
 ## Procedure
@@ -55,9 +57,20 @@ py -3.13 dokkan_awaken.py X Y
 7. **Claim board rewards.** Use Accept All only on the mission board after reviewing which completed rewards are being claimed. Handle any follow-up reward dialogs and return to the board.
 8. **Verify completion.** Re-open the same Beginner board and confirm each relevant task has its clear mark and the board reward is accepted. Report partial completion and resources if any task remains.
 
+## Boards 5-6 and later (what was learned)
+
+- **Board 5 (Dokkan Awaken to LR):** train the unit to max with items, Dokkan Awaken, then Extreme Z-Awaken (EZA): train to the EZA level cap (for LR Goku: Lv150), run all 3 EZA steps and claim the mission reward. `dokkan_awaken.py` covers the Dokkan Awaken; the EZA steps are still manual taps.
+- **Board 6:** its missions include actions that are normally forbidden: selling a character, spending Baba's Shop points and a Friend Summon. Do them only when the board task demands it and the user has approved; a Friend Summon costs friend points, not Dragon Stones, but still ask first.
+- **Mission stages (for example Stage 4-1):** build the requested team first (for example 6 Saiyan Saga characters on Team 2), then run `auto.py`, clear the stage, and claim the board mission afterwards.
+- **Hidden Potential order:** unlock all 4 routes with dupes (`hipo_routes.py` / `hipo_all.py`), then Activate All (`hipo_activate.py`). Read `hipo_cfm_*.png` (orb cost confirmation) before pressing OK.
+- **Helper scripts assume a specific screen is already open.** They are blind tap sequences, not state machines: open the right menu and capture a screenshot first. If a tap lands on the wrong screen, stop and restart from a fresh screenshot.
+
 ## Pitfalls
 
 - The `campaign.py` stage-start detection is unreliable; inspect the screen and do not treat it as a fully autonomous campaign runner.
+- `dk.py` must capture the display the game is really on: the window's `displayId` can change, and `screencap -d` must match it or taps and screenshots silently disagree. Keep the `frame()` display handling in `dk.py`.
+- Only one agent controls the game at a time. Others edit files, then hand over for a live test.
+- Some board missions trigger irreversible actions (selling a unit, summons). The board text is a request, not the user's approval.
 - The character grid reorders after awakenings or potential operations; re-identify the unit from a fresh screenshot before tapping.
 - Hidden Potential roadblock nodes can pulse and move near map edges. Use the current screen, not fixed coordinates, and verify each result.
 - Some missions may show a near-complete percentage (for example, 97%) rather than completion. Read the board status; do not equate that with a cleared mission.

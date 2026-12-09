@@ -23,15 +23,20 @@ def sh(*args, binary=False):
 def frame():
     out = sh("shell", "dumpsys window windows")
     m = re.search(PKG + r"/[^,]+, frame=\[Rect\((\d+), (\d+) - (\d+), (\d+)\)\].*?displayId=(\d+)", out)
-    if not m:
-        raise SystemExit("dokkan window not found")
-    x1, y1, x2, y2, d = map(int, m.groups())
-    return x1, y1, x2, y2, d
+    if m:
+        x1, y1, x2, y2, d = map(int, m.groups())
+        return x1, y1, x2, y2, d
+    m2 = re.search(PKG + r"/.*?mDisplayId=(\d+).*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]", out, re.S)
+    if m2:
+        d, x1, y1, x2, y2 = map(int, m2.groups())
+        return x1, y1, x2, y2, d
+    raise SystemExit("dokkan window not found")
 
 
 def shot(path=HERE / "shot.png"):
-    x1, y1, x2, y2, _ = frame()
-    png = sh("exec-out", "screencap", "-p", "-d", HWC_DISPLAY, binary=True)
+    x1, y1, x2, y2, d = frame()
+    hwc = "100" if d == 0 else HWC_DISPLAY
+    png = sh("exec-out", "screencap", "-p", "-d", hwc, binary=True)
     img = Image.open(io.BytesIO(png)).crop((x1, y1, x2, y2))
     img.save(path)
     print(path)
