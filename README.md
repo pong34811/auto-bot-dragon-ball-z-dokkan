@@ -2,7 +2,7 @@
 
 Auto-play helper for Dragon Ball Z Dokkan Battle running on WSA-Next (Android 15 for Windows), driven through adb.
 
-Current version: **v0.2.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
+Current version: **v0.2.1** (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Setup
 1. Turn on adb (localhost only): `"C:\Program Files\WSA-Next\WSA-Next.exe" developer-mode on`
@@ -37,6 +37,6 @@ py -3.13 auto.py 200 3
 ```
 
 ## Safety rules
-The bot never summons, buys, or spends Dragon Stones unless the user asks.
+The bot never makes a Summon, buys with any currency, sells characters, or spends Dragon Stones unless the user explicitly approves that specific action. A general "continue" or a mission requirement is not approval.
 
 Team roles: see `ROLES.md`.

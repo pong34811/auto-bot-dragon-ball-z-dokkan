@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow git tags `vX.Y.Z`.
 
+## 0.2.1 - 2026-12-10
+
+- Skill `dokkan-beginner-quests` updated to 0.2.1: require action-specific user approval for summons, purchases, sales, and Dragon Stone spending; verify panel counters after event clears; warn against unattended `auto.py` operation on unknown screens.
+- README: clarify that a general continuation request or in-game mission does not authorize a restricted action.
+
 ## 0.2.0 - 2026-12-10
 
 - Skill `dokkan-beginner-quests` updated to 0.2.0: boards 5-6 workflows (Dokkan Awaken to LR, Extreme Z-Awaken, Hidden Potential route unlock then activation, mission stages), helper-script preconditions, and new pitfalls.
