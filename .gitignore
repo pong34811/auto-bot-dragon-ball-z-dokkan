@@ -1,0 +1,8 @@
+# adb binaries: download from https://developer.android.com/tools/releases/platform-tools
+tools/platform-tools/
+# runtime screenshots / debug captures (keep tpl_*.png templates)
+tools/*.png
+!tools/tpl_*.png
+tools/*.log
+__pycache__/
+*.pyc
