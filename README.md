@@ -29,6 +29,8 @@ Current version: **v0.2.1** (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 See [`skills/dokkan-beginner-quests/SKILL.md`](skills/dokkan-beginner-quests/SKILL.md) for the safe Beginner-mission workflow, prerequisites, commands, and verification steps.
 
+See [`skills/wsa-android-game-bot/SKILL.md`](skills/wsa-android-game-bot/SKILL.md) for the general WSA + adb game-automation procedure (window mapping, screencap, state detection, safety rules). Dokkan UI coordinates and flows are in [`skills/wsa-android-game-bot/references/dokkan-battle.md`](skills/wsa-android-game-bot/references/dokkan-battle.md).
+
 Examples:
 ```
 cd tools
