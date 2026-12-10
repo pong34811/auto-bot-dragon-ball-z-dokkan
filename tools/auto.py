@@ -1,18 +1,19 @@
 """Simple autoplay loop for a Dokkan stage in progress.
 
 In-stage (ITEM button visible, board or battle): tap card/character 1.
-Orange bottom 'Close'/'OK' button: tap it.
-Anything else: tap a neutral spot (upper area) to skip result screens -- never
-blind-tap the lower screen outside a stage (that can open Summon/Shop).
+Known popups (templates from screen.py): tap their safe OK/Close.
+Two-button dialog: Cancel/No (left) always.
+Anything else: stop without tapping -- an unknown screen is never poked.
 Stops when not in a stage for N screens in a row, or after max steps.
 usage: py -3.13 auto.py [max_steps] [gap_s] [idle_stop]
 """
 import sys, time
 from PIL import Image, ImageChops, ImageStat
-import dk
+import dk, screen
 
 ITEM_BOX = (370, 628, 440, 658)
 TEMPLATE = dk.HERE / "tpl_item.png"
+LAST = None  # 'result' after main() reached the stage-clear screen
 
 
 def px(im, p):
@@ -29,10 +30,24 @@ def in_stage(im):
     return diff(im, ITEM_BOX, tpl) < 30
 
 
-def is_close_popup(im):
-    r, g, b = px(im, (280, 680))
-    r3, g3, b3 = px(im, (300, 668))
-    return r > 200 and 90 < g < 150 and b < 60 and r3 > 200 and 100 < g3 < 200 and b3 < 110
+def two_button_dialog(im):
+    """Centered Cancel(grey, left) / OK(orange, right) dialog, e.g. Friend Request.
+    Returns the y of the button row or None. Cancel is always the safe answer."""
+    return screen.two_button_dialog(im)
+
+
+def dialog_choice(im, no_pressed):
+    """Button for a two-button dialog without ever accepting the first one.
+
+    A lost battle shows 'Continue?' (No, left) and then 'Give Up?' (OK, right): only the
+    second dialog in a row may get OK, and OK there costs nothing. Returns
+    (x, y, next_no_pressed) or None."""
+    y = two_button_dialog(im)
+    if not y:
+        return None
+    if no_pressed:
+        return 328, y, False
+    return 150, y, True
 
 
 def fork_arrow(im):
@@ -60,14 +75,24 @@ def fork_arrow(im):
     return (sum(q[0] for q in best) / len(best), sum(q[1] for q in best) / len(best))
 
 
-def classify():
-    dk.shot()
-    im = Image.open(dk.HERE / "shot.png").convert("RGB")
-    if is_close_popup(im):
-        return "close", None
+def classify_image(im):
+    """Screen state for a 480x720 RGB screenshot: (label, arg)."""
+    label, tap = screen.safe_action(im)
+    if label == "stage_result":
+        return "result", None
+    if label in ("dokkan_pass_popup", "ok_popup", "clear_reward"):
+        return "close", tap
+    if label in ("friend_request", "dialog_cancel_ok"):
+        y = two_button_dialog(im)
+        return ("dialog", y) if y else ("other", None)
     if in_stage(im):
         if diff(im, (44, 2, 96, 14), Image.open(dk.HERE / "tpl_phase.png").convert("RGB")) < 40:
             return "battle", None
+        # Orange movement cards visible -> pick a card. Only look for fork arrows when the
+        # cards are gone: light-blue map paths look like fork arrows and caused a tap loop.
+        r, g, b = im.getpixel((110, 595))
+        if r > 230 and 120 < g < 200 and b < 60:
+            return "stage", None
         a = fork_arrow(im)
         if a:
             return "fork", a
@@ -75,12 +100,31 @@ def classify():
     return "other", None
 
 
+def classify():
+    dk.shot()
+    return classify_image(Image.open(dk.HERE / "shot.png").convert("RGB"))
+
+
 def main(steps=40, gap=3.0, idle_stop=4):
+    global LAST
+    LAST = None
     idle = 0
     for i in range(steps):
         s, arg = classify()
-        if s == "close":
-            dk.tap(240, 670); idle = 0
+        if s == "result":
+            # never tap the middle here: x=240 is the gap next to 'Attempt Again'
+            dk.tap(328, 677)
+            LAST = "result"
+            print(i, "result: OK, stage finished", flush=True)
+            time.sleep(gap)
+            break
+        if s == "dialog":
+            dk.tap(150, arg); idle = 0   # Cancel: never accept unknown confirmations
+            print(i, "dialog: Cancel", flush=True)
+            time.sleep(gap)
+            continue
+        if s == "close" and arg:
+            dk.tap(*arg); idle = 0
         elif s == "fork":
             dk.tap(*arg); idle = 0
         elif s == "battle":
@@ -90,9 +134,8 @@ def main(steps=40, gap=3.0, idle_stop=4):
         else:
             idle += 1
             if idle >= idle_stop:
-                print(i, "stop: not in stage", flush=True)
+                print(i, "stop: unknown screen, no tap", flush=True)
                 break
-            dk.tap(240, 400)  # result screens: tap to continue
         print(i, s, flush=True)
         time.sleep(gap)
     dk.shot()

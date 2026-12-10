@@ -20,7 +20,23 @@ def sh(*args, binary=False):
     return r.stdout if binary else r.stdout.decode("utf-8", "replace")
 
 
+_last_wake = 0.0
+
+
+def ensure_awake():
+    """WSA's Android can fall asleep: screenshots go black and taps are ignored. Wake it."""
+    global _last_wake
+    if time.time() - _last_wake < 20:
+        return
+    _last_wake = time.time()
+    if "mWakefulness=Awake" not in sh("shell", "dumpsys power | grep mWakefulness="):
+        sh("shell", "input", "keyevent", "224")
+        sh("shell", "svc", "power", "stayon", "true")
+        time.sleep(3)
+
+
 def frame():
+    ensure_awake()
     out = sh("shell", "dumpsys window windows")
     m = re.search(PKG + r"/[^,]+, frame=\[Rect\((\d+), (\d+) - (\d+), (\d+)\)\].*?displayId=(\d+)", out)
     if m:
