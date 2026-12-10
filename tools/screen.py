@@ -1,0 +1,115 @@
+"""Screen recognition helpers and template checks for Dokkan (480x720).
+
+Provides template-based detection and safe button coordinates so callers
+never blind-tap Dragon Stone Continue, Summon, Shop, or Attempt Again.
+"""
+from pathlib import Path
+from PIL import Image, ImageChops, ImageStat
+
+HERE = Path(__file__).resolve().parent
+
+TEMPLATES = {
+    "attempt_again": ((80, 662, 222, 694), HERE / "tpl_attempt_again.png", 25.0),
+    "result_ok": ((255, 662, 402, 694), HERE / "tpl_result_ok.png", 25.0),
+    "dokkan_pass_ok": ((168, 544, 312, 580), HERE / "tpl_dokkan_pass_ok.png", 20.0),
+    "items_accepted_ok": ((168, 537, 312, 573), HERE / "tpl_items_accepted_ok.png", 20.0),
+    "ok_popup": ((168, 412, 312, 448), HERE / "tpl_ok_popup.png", 25.0),
+    "friend_req": ((170, 212, 310, 238), HERE / "tpl_friend_req.png", 25.0),
+    "event_list_btn": ((366, 616, 424, 650), HERE / "tpl_event_list_btn.png", 25.0),
+    "clear_reward": ((50, 480, 175, 496), HERE / "tpl_clear_reward.png", 25.0),
+    "item": ((370, 628, 440, 658), HERE / "tpl_item.png", 30.0),
+    "phase": ((44, 2, 96, 14), HERE / "tpl_phase.png", 40.0),
+}
+
+
+def box_diff(im: Image.Image, box: tuple[int, int, int, int], tpl_path: Path) -> float:
+    """Mean per-channel absolute difference between im[box] and template."""
+    tpl = Image.open(tpl_path).convert("RGB")
+    d = ImageChops.difference(im.crop(box), tpl)
+    return sum(ImageStat.Stat(d).mean) / 3.0
+
+
+def match_template(im: Image.Image, name: str) -> bool:
+    """Return True if im matches the named template within its threshold."""
+    box, path, thresh = TEMPLATES[name]
+    if not path.exists():
+        return False
+    return box_diff(im, box, path) < thresh
+
+
+def _is_grey(p: tuple[int, int, int]) -> bool:
+    return abs(p[0] - p[1]) < 20 and abs(p[1] - p[2]) < 20 and 100 < p[0] < 220
+
+
+def _is_orange(p: tuple[int, int, int]) -> bool:
+    return p[0] > 200 and 85 < p[1] < 180 and p[2] < 45
+
+
+def two_button_dialog(im: Image.Image) -> int | None:
+    """Detect a centered Cancel/No (grey left) + OK/Yes (orange right) dialog.
+
+    Covers Friend Request, Continue-with-Dragon-Stone (left=No), Give Up
+    (left=Cancel, right=OK), and other confirmation popups. Uses 7-point
+    horizontal geometry (left grey button, dark gap at x=240, right orange
+    button) to avoid false positives on character grids and team prep screens.
+    """
+    for y in range(380, 600, 2):
+        if (
+            all(_is_grey(im.getpixel((x, y))) for x in (85, 95, 212))
+            and all(_is_orange(im.getpixel((x, y))) for x in (265, 385, 395))
+            and max(im.getpixel((240, y))) < 60
+        ):
+            return y
+    return None
+
+
+def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
+    """Classify a 480x720 RGB screenshot and return (label, safe_tap_xy).
+
+    Safety guarantees:
+    - stage_result: returns OK (328, 677), never Attempt Again.
+    - friend_request / dialog_cancel_ok: returns left Cancel/No (150, y), never
+      accepts Dragon Stone Continue or unknown confirmations.
+    - give_up: shares the grey-left/orange-right layout; callers may tap OK
+      (328, y) ONLY immediately after pressing No on Continue-with-Dragon-Stone.
+    """
+    if match_template(im, "attempt_again") and match_template(im, "result_ok"):
+        return "stage_result", (328, 677)
+    if match_template(im, "dokkan_pass_ok"):
+        return "dokkan_pass_popup", (240, 562)
+    if match_template(im, "items_accepted_ok"):
+        return "ok_popup", (240, 555)
+    if match_template(im, "ok_popup"):
+        return "ok_popup", (240, 430)
+    if match_template(im, "friend_req"):
+        y = two_button_dialog(im) or 463
+        return "friend_request", (150, y)
+    y = two_button_dialog(im)
+    if y is not None:
+        return "dialog_cancel_ok", (150, y)
+    if match_template(im, "event_list_btn"):
+        return "event_stage_list", None
+    if match_template(im, "clear_reward"):
+        return "clear_reward", (240, 400)
+    if match_template(im, "item"):
+        if match_template(im, "phase"):
+            return "battle", None
+        return "stage", None
+    return "other", None
+
+
+def classify_screen(im: Image.Image) -> str:
+    """Classify a 480x720 RGB screenshot into a known screen state."""
+    return safe_action(im)[0]
+
+
+if __name__ == "__main__":
+    for p in sorted(HERE.glob("*.png")):
+        if p.name.startswith("tpl_"):
+            continue
+        im = Image.open(p).convert("RGB")
+        if im.size != (480, 720):
+            continue
+        label, tap = safe_action(im)
+        if label != "other":
+            print(f"{p.name:18s} -> {label:18s} tap={tap}")
