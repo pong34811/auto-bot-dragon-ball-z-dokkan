@@ -11,14 +11,19 @@ HERE = Path(__file__).resolve().parent
 TEMPLATES = {
     "attempt_again": ((80, 662, 222, 694), HERE / "tpl_attempt_again.png", 25.0),
     "result_ok": ((255, 662, 402, 694), HERE / "tpl_result_ok.png", 25.0),
+    "result_ok_single": ((180, 662, 300, 694), HERE / "tpl_result_ok_single.png", 25.0),
     "dokkan_pass_ok": ((168, 544, 312, 580), HERE / "tpl_dokkan_pass_ok.png", 20.0),
     "items_accepted_ok": ((168, 537, 312, 573), HERE / "tpl_items_accepted_ok.png", 20.0),
     "ok_popup": ((168, 412, 312, 448), HERE / "tpl_ok_popup.png", 25.0),
+    "age_restriction": ((160, 258, 330, 292), HERE / "tpl_age_restriction.png", 25.0),
     "friend_req": ((170, 212, 310, 238), HERE / "tpl_friend_req.png", 25.0),
     "event_list_btn": ((366, 616, 424, 650), HERE / "tpl_event_list_btn.png", 25.0),
     "clear_reward": ((50, 480, 175, 496), HERE / "tpl_clear_reward.png", 25.0),
     "item": ((370, 628, 440, 658), HERE / "tpl_item.png", 30.0),
     "phase": ((44, 2, 96, 14), HERE / "tpl_phase.png", 40.0),
+    "ko": ((130, 325, 350, 405), HERE / "tpl_ko.png", 25.0),
+    "cutscene_skip": ((400, 6, 472, 38), HERE / "tpl_cutscene_skip.png", 25.0),
+    "battle_results": ((55, 22, 230, 46), HERE / "tpl_battle_results.png", 25.0),
 }
 
 
@@ -52,7 +57,10 @@ def two_button_dialog(im: Image.Image) -> int | None:
     (left=Cancel, right=OK), and other confirmation popups. Uses 7-point
     horizontal geometry (left grey button, dark gap at x=240, right orange
     button) to avoid false positives on character grids and team prep screens.
+    Excludes the Age Restriction dialog so callers never tap Cancel or Open.
     """
+    if match_template(im, "age_restriction"):
+        return None
     for y in range(380, 600, 2):
         if (
             all(_is_grey(im.getpixel((x, y))) for x in (85, 95, 212))
@@ -67,14 +75,20 @@ def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
     """Classify a 480x720 RGB screenshot and return (label, safe_tap_xy).
 
     Safety guarantees:
-    - stage_result: returns OK (328, 677), never Attempt Again.
+    - age_restriction: returns ("age_restriction", None); never taps Cancel or Open.
+    - stage_result: returns OK ((328, 677) on 2-button, (240, 677) on single-OK),
+      never Attempt Again.
     - friend_request / dialog_cancel_ok: returns left Cancel/No (150, y), never
       accepts Dragon Stone Continue or unknown confirmations.
     - give_up: shares the grey-left/orange-right layout; callers may tap OK
       (328, y) ONLY immediately after pressing No on Continue-with-Dragon-Stone.
     """
+    if match_template(im, "age_restriction"):
+        return "age_restriction", None
     if match_template(im, "attempt_again") and match_template(im, "result_ok"):
         return "stage_result", (328, 677)
+    if match_template(im, "result_ok_single"):
+        return "stage_result", (240, 677)
     if match_template(im, "dokkan_pass_ok"):
         return "dokkan_pass_popup", (240, 562)
     if match_template(im, "items_accepted_ok"):
@@ -91,6 +105,12 @@ def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
         return "event_stage_list", None
     if match_template(im, "clear_reward"):
         return "clear_reward", (240, 400)
+    if match_template(im, "battle_results"):
+        return "clear_reward", (240, 400)
+    if match_template(im, "ko"):
+        return "ko_transition", (454, 658)
+    if match_template(im, "cutscene_skip"):
+        return "cutscene_skip", (436, 22)
     if match_template(im, "item"):
         if match_template(im, "phase"):
             return "battle", None

@@ -1,7 +1,7 @@
 """Farm any Dokkan event stage for medals (works for every event, not just one).
 usage: py -3.13 ts_farm.py RUNS [DIFF_Y] [STAGE_Y] [TEAM]
   DIFF_Y: difficulty row (e.g. 325 = SUPER, 192 = Z-HARD), STAGE_Y: stage row (default 250),
-  TEAM: 1..3 (default 1).
+  TEAM: 1..4 (default 1).
 Start on the event's stage list (orange [{}] button bottom-right).
 Each run: stage row -> difficulty -> play_stage (supporter, team, Start, auto) -> clear the
 post-battle popups (stage result OK, Dokkan Pass OK, friend request = Cancel) -> stage list.
@@ -35,6 +35,9 @@ def settle(max_steps=14):
         if on_stage_list(im):
             return True
         label, tap = screen.safe_action(im)
+        if label == "age_restriction":
+            print("stop: Age Restriction dialog, no tap", flush=True)
+            return False
         if label == "stage_result" and tap:
             dk.tap(*tap)                        # OK, never Attempt Again (left)
             no_pressed = False
@@ -52,6 +55,8 @@ def settle(max_steps=14):
 
 
 def main(runs, diff_y=325, stage_y=250, team=1):
+    if team not in play_stage.TEAM_X:
+        raise SystemExit("team must be 1, 2, 3 or 4")
     for k in range(runs):
         if not settle():
             print(k, "stop: not on the event stage list", flush=True); return

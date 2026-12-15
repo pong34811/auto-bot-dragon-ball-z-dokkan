@@ -1,7 +1,8 @@
 """Clear the newest story stages of the open saga, one after another (Normal difficulty).
-usage: py -3.13 story_run.py N
+usage: py -3.13 story_run.py N [TEAM]
 Start on the saga's stage list. Each round: open the top (newest) stage -> Normal ->
-play_stage -> back to the stage list. Stops on anything unexpected; prints one line per stage.
+play_stage -> back to the stage list. Stops on anything unexpected, and stops for good
+when a stage is not cleared (defeat / out of STA); prints one line per stage.
 """
 import sys, time
 from PIL import Image
@@ -41,7 +42,7 @@ def top_is_new():
     return r > 200 and 70 < g < 140 and b < 40
 
 
-def main(n):
+def main(n, team=1):
     for k in range(n):
         if not back_to_list():
             print(k, "stop: not on the stage list"); return
@@ -50,10 +51,12 @@ def main(n):
         dk.tap(240, 190); time.sleep(5)
         if screen() != "difficulty":
             print(k, "stop: difficulty screen did not open"); return
-        play_stage.run(168)
+        if not play_stage.run(168, team):
+            print(k, "stop: stage not cleared (defeat/out of STA/unknown), stopping", flush=True); return
         print(k, "stage done", flush=True)
     back_to_list()
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1,
+         int(sys.argv[2]) if len(sys.argv) > 2 else 1)

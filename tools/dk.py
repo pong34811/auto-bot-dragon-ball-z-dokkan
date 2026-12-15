@@ -15,29 +15,33 @@ PKG = "com.bandainamcogames.dbzdokkanww"
 HWC_DISPLAY = "101"  # screencap -d id for logical display 2
 
 
-def sh(*args, binary=False):
-    r = subprocess.run(ADB + list(args), capture_output=True, timeout=60)
+class WsaFrozenError(RuntimeError):
+    """WSA/adb stopped answering: no screenshot by any route. Callers must stop, not tap."""
+
+
+def sh(*args, binary=False, timeout=60):
+    r = subprocess.run(ADB + list(args), capture_output=True, timeout=timeout)
     return r.stdout if binary else r.stdout.decode("utf-8", "replace")
 
 
 _last_wake = 0.0
 
 
-def ensure_awake():
+def ensure_awake(timeout=60):
     """WSA's Android can fall asleep: screenshots go black and taps are ignored. Wake it."""
     global _last_wake
     if time.time() - _last_wake < 20:
         return
     _last_wake = time.time()
-    if "mWakefulness=Awake" not in sh("shell", "dumpsys power | grep mWakefulness="):
+    if "mWakefulness=Awake" not in sh("shell", "dumpsys power | grep mWakefulness=", timeout=timeout):
         sh("shell", "input", "keyevent", "224")
         sh("shell", "svc", "power", "stayon", "true")
         time.sleep(3)
 
 
-def frame():
-    ensure_awake()
-    out = sh("shell", "dumpsys window windows")
+def frame(timeout=60):
+    ensure_awake(timeout=timeout)
+    out = sh("shell", "dumpsys window windows", timeout=timeout)
     m = re.search(PKG + r"/[^,]+, frame=\[Rect\((\d+), (\d+) - (\d+), (\d+)\)\].*?displayId=(\d+)", out)
     if m:
         x1, y1, x2, y2, d = map(int, m.groups())
@@ -49,11 +53,71 @@ def frame():
     raise SystemExit("dokkan window not found")
 
 
+def _windows_client_rect():
+    """Client-area rect (absolute screen coords) of the Dokkan Windows window, read-only."""
+    import ctypes
+    from ctypes import wintypes
+    user32 = ctypes.windll.user32
+    found = []
+    CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def cb(hwnd, _):
+        if not user32.IsWindowVisible(hwnd):
+            return True
+        cls = ctypes.create_unicode_buffer(256)
+        user32.GetClassNameW(hwnd, cls, 256)
+        if cls.value == PKG:  # exact game window (title 'Dokkan'); a substring match can hit other apps
+            r = wintypes.RECT()
+            user32.GetClientRect(hwnd, ctypes.byref(r))
+            pt = wintypes.POINT(r.left, r.top)
+            user32.ClientToScreen(hwnd, ctypes.byref(pt))
+            found.append((pt.x, pt.y, pt.x + r.right - r.left, pt.y + r.bottom - r.top))
+            return False
+        return True
+
+    user32.EnumWindows(CB(cb), 0)
+    if not found:
+        raise RuntimeError("Dokkan window not found")
+    return found[0]
+
+
+def _window_image():
+    """Fallback screenshot of the Windows window itself (no adb, window never moved/resized).
+
+    No game-window rect -> raise (shot() turns that into WsaFrozenError). Never grab the
+    dumpsys frame coords from the screen: another window may cover that spot, and a wrong
+    screenshot looks like a real game screen to every caller."""
+    from PIL import ImageGrab
+    rect = _windows_client_rect()
+    return ImageGrab.grab(bbox=rect, all_screens=True).resize((480, 720))
+
+
 def shot(path=HERE / "shot.png"):
-    x1, y1, x2, y2, d = frame()
-    hwc = "100" if d == 0 else HWC_DISPLAY
-    png = sh("exec-out", "screencap", "-p", "-d", hwc, binary=True)
-    img = Image.open(io.BytesIO(png)).crop((x1, y1, x2, y2))
+    try:
+        coords = frame(timeout=15)
+    except subprocess.TimeoutExpired:
+        coords = None  # adb shell frozen: skip screencap, go straight to the fallback
+    png = None
+    if coords is not None:
+        x1, y1, x2, y2, d = coords
+        hwc = "100" if d == 0 else HWC_DISPLAY
+        for _attempt in range(2):  # 20s each; a frozen WSA must not stall the caller for minutes
+            try:
+                png = sh("exec-out", "screencap", "-p", "-d", hwc, binary=True, timeout=20)
+            except subprocess.TimeoutExpired:
+                png = None
+                continue
+            if png.startswith(b"\x89PNG"):
+                break
+            png = None  # transient "Status: 5" etc.: one quick retry, then fallback
+            time.sleep(2)
+    if png is not None:
+        img = Image.open(io.BytesIO(png)).crop((x1, y1, x2, y2))
+    else:
+        try:
+            img = _window_image()
+        except Exception as e:
+            raise WsaFrozenError(f"WSA_FROZEN: screencap failed and window capture unavailable ({e})") from e
     img.save(path)
     print(path)
 

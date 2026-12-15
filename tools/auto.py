@@ -13,6 +13,8 @@ import dk, screen
 
 ITEM_BOX = (370, 628, 440, 658)
 TEMPLATE = dk.HERE / "tpl_item.png"
+AGE_BOX = (160, 258, 330, 292)  # 'Age Restriction' dialog title (checked offline vs ag_v675_8.png)
+AGE_TEMPLATE = dk.HERE / "tpl_age_restriction.png"
 LAST = None  # 'result' after main() reached the stage-clear screen
 
 
@@ -30,9 +32,20 @@ def in_stage(im):
     return diff(im, ITEM_BOX, tpl) < 30
 
 
+def age_restriction(im):
+    """Title-screen Age Restriction dialog. Its grey Cancel / orange Open buttons look like a
+    generic two-button dialog, but Open starts a website age check only the user may do:
+    never tap either button here."""
+    return AGE_TEMPLATE.exists() and diff(im, AGE_BOX, Image.open(AGE_TEMPLATE).convert("RGB")) < 25
+
+
 def two_button_dialog(im):
     """Centered Cancel(grey, left) / OK(orange, right) dialog, e.g. Friend Request.
-    Returns the y of the button row or None. Cancel is always the safe answer."""
+    Returns the y of the button row or None. Cancel is always the safe answer.
+    The Age Restriction dialog (Cancel/Open website check) returns None here on its own,
+    not only via screen.py: no caller may ever get a row to tap on that screen."""
+    if age_restriction(im):
+        return None
     return screen.two_button_dialog(im)
 
 
@@ -77,10 +90,12 @@ def fork_arrow(im):
 
 def classify_image(im):
     """Screen state for a 480x720 RGB screenshot: (label, arg)."""
+    if age_restriction(im):
+        return "age_restriction", None
     label, tap = screen.safe_action(im)
     if label == "stage_result":
-        return "result", None
-    if label in ("dokkan_pass_popup", "ok_popup", "clear_reward"):
+        return "result", tap  # OK coord from safe_action: (328, 677) 2-button, (240, 677) single OK
+    if label in ("dokkan_pass_popup", "ok_popup", "clear_reward", "ko_transition", "cutscene_skip"):
         return "close", tap
     if label in ("friend_request", "dialog_cancel_ok"):
         y = two_button_dialog(im)
@@ -111,9 +126,12 @@ def main(steps=40, gap=3.0, idle_stop=4):
     idle = 0
     for i in range(steps):
         s, arg = classify()
-        if s == "result":
-            # never tap the middle here: x=240 is the gap next to 'Attempt Again'
-            dk.tap(328, 677)
+        if s == "age_restriction":
+            print(i, "stop: Age Restriction dialog (user must verify age via Open); no tap", flush=True)
+            break
+        if s == "result" and arg:
+            # OK coord from safe_action, never 'Attempt Again'; no coord -> idle-stop, no tap
+            dk.tap(*arg)
             LAST = "result"
             print(i, "result: OK, stage finished", flush=True)
             time.sleep(gap)

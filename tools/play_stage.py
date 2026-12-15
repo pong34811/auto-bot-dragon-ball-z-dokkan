@@ -1,5 +1,5 @@
 """Run one story/event stage from its difficulty screen.
-usage: py -3.13 play_stage.py DIFF_Y [TEAM]   (e.g. 168 = first difficulty row, TEAM = 1..3)
+usage: py -3.13 play_stage.py DIFF_Y [TEAM]   (e.g. 168 = first difficulty row, TEAM = 1..4)
 Flow: tap difficulty -> skip friend list (tap first supporter) -> pick team -> Start -> auto.py
 until the stage-result screen, where auto.py taps OK (never 'Attempt Again'). On a defeat the
 Continue/Give Up dialogs are answered No then OK, never with a Dragon Stone. Leftover popups
@@ -10,7 +10,7 @@ import sys, time
 from PIL import Image
 import dk, auto, screen
 
-TEAM_X = {1: 78, 2: 240, 3: 402}  # team tabs on the prep screen; team 1 was verified in game
+TEAM_X = {1: 78, 2: 240, 3: 402, 4: 258}  # team tabs on the prep screen; teams 1 and 4 verified in game
 # shortcut: teams 2/3 assume evenly spaced tabs; check the live screen and adjust if needed
 
 
@@ -39,6 +39,9 @@ def give_up():
     for _ in range(10):
         im = img()
         label, tap = screen.safe_action(im)
+        if label == "age_restriction":
+            print("stop: Age Restriction dialog in defeat flow, no tap", flush=True)
+            return
         if label == "stage_result" and tap:
             dk.tap(*tap)
             return
@@ -59,7 +62,7 @@ def give_up():
 
 def run(diff_y, team=1):
     if team not in TEAM_X:
-        raise SystemExit("team must be 1, 2 or 3")
+        raise SystemExit("team must be 1, 2, 3 or 4")
     dk.tap(240, diff_y); time.sleep(6)       # difficulty -> supporter list
     dk.tap(240, 168); time.sleep(6)          # first supporter -> team / prep
     dk.tap(TEAM_X[team], 180); time.sleep(2) # team tab

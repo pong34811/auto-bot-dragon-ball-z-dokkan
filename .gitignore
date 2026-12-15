@@ -4,5 +4,10 @@ tools/platform-tools/
 tools/*.png
 !tools/tpl_*.png
 tools/*.log
+# ad hoc controller stdout/stderr captures
+tools/*.out
+tools/*.err
+# stage screenshots / account captures must not be committed
+tools/shots/
 __pycache__/
 *.pyc

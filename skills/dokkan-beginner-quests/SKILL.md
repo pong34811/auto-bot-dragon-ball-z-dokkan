@@ -1,7 +1,7 @@
 ---
 name: dokkan-beginner-quests
 description: Clear Dokkan Beginner-board missions safely on WSA.
-version: 0.2.1
+version: 0.3.0
 author: Warit (pong34811), Hermes Agent
 license: MIT
 platforms: [windows]
@@ -44,7 +44,16 @@ py -3.13 hipo_all.py X Y [X Y ...]
 py -3.13 hipo_activate.py X Y [X Y ...]
 py -3.13 dokkan_awaken.py X Y
 py -3.13 campaign.py 3        # WIP: Start button detection unreliable
+py -3.13 play_stage.py 168|300            # from a difficulty screen: Normal | Z-Hard row, team 1
+py -3.13 story_run.py N                   # from a saga stage list: clear the N newest (NEW) stages
+py -3.13 saga_stages.py TOP 300 N [N ...] # replay chosen stage numbers on Z-Hard
 ```
+
+## GOAL board (after board 6)
+
+- Read each tile's detail first: the story missions say **Z-HARD**; Normal clears do not count. "Attempt" only opens the saga list, so pick the stage with `saga_stages.py` (verify `stage_N.png` shows the right title).
+- Unlock stages on Normal first (`story_run.py`), then run the Z-Hard numbers; set `TOP` to the highest stage currently in that saga's list.
+- “Wish upon the Dragon Balls”: tap each grey ball on Shenron to inspect its Quest; a Normal run of that stage picks it up. After collecting 7, stop before the wish and ask for explicit user approval. Only after approval choose the requested wish (the recorded choice was “I want help in battle!”).
 
 ## Procedure
 
@@ -68,7 +77,11 @@ py -3.13 campaign.py 3        # WIP: Start button detection unreliable
 
 ## Pitfalls
 
-- `auto.py` still detects its Close/OK popup from only two pixel samples and taps screen centre on unknown screens before its idle stop. Use it only after visually confirming a known in-stage screen; stop and inspect unknown screens instead of letting it navigate outside the stage.
+- **Replay loop (fixed):** on the stage-clear screen the old centre tap (x=240) landed next to "Attempt Again", so stages replayed or nothing happened. `auto.py` now detects that screen and taps OK at (328, 677), then stops.
+- **Android sleeps inside WSA:** screenshots turn black and taps are ignored. `dk.py` wakes it (`keyevent 224`, `svc power stayon true`); if a run stalls, check `dumpsys power` for `mWakefulness`.
+- **Fork false positives:** light-blue map paths look like fork arrows. `auto.py` now plays a card whenever the orange movement cards are visible and only looks for forks without them.
+- **Unknown screens:** on menus (rank/STA bar visible) `auto.py` only taps the title bar; overlays such as Battle Results need a tap inside the panel. Two-button Cancel/OK dialogs (friend request, Baba) are answered with Cancel.
+- **Stage lists keep their scroll position** and new stages appear above the visible top: scroll to the top and require the NEW tag before opening a stage, or the bot replays the same cleared stage.
 - A fixed image crop can match one compact reward dialog but miss a taller multi-reward layout. Test every known layout before letting a classifier trigger a tap.
 - The `campaign.py` stage-start detection is unreliable; inspect the screen and do not treat it as a fully autonomous campaign runner.
 - `dk.py` must capture the display the game is really on: the window's `displayId` can change, and `screencap -d` must match it or taps and screenshots silently disagree. Keep the `frame()` display handling in `dk.py`.
