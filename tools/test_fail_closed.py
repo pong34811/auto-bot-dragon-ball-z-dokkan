@@ -274,6 +274,27 @@ class KnownScreensStillGetTheirSafeTap(unittest.TestCase):
         self.assertEqual(self._main_result_taps(("result", None)), [])
         self.assertIsNone(auto.LAST)
 
+    def test_confirm_tap_modes(self):
+        # (kind, screen label, expected taps, expected result): optional warning that never
+        # showed must not stop the flow; a one-button popup is tapped; unknown confirms are not
+        cases = [
+            ("dialog", ("dialog_cancel_ok", (150, 466)), [(328, 466)], True),
+            ("dialog", ("other", None), [], False),
+            ("optional", ("other", None), [], True),
+            ("optional", ("age_restriction", None), [], False),
+            ("single", ("other", None), [(240, 457)], True),
+            ("single", ("dialog_cancel_ok", (150, 466)), [], False),
+        ]
+        for kind, action, want_taps, want in cases:
+            taps = []
+            x = 240 if kind == "single" else 328
+            with mock.patch.object(auto.dk, "shot", lambda *a, **k: None), \
+                 mock.patch.object(auto.Image, "open", return_value=Image.new("RGB", (480, 720))), \
+                 mock.patch.object(auto.screen, "safe_action", return_value=action), \
+                 mock.patch.object(auto.dk, "tap", side_effect=lambda x, y: taps.append((x, y))):
+                got = auto.confirm_tap(x, "t", kind, 457)
+            self.assertEqual((taps, got), (want_taps, want), (kind, action))
+
 
 class WsaFrozenTests(unittest.TestCase):
     def _png_bytes(self):

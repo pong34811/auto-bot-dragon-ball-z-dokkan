@@ -74,6 +74,32 @@ def dialog_choice(im, no_pressed):
     return 150, y, True
 
 
+def confirm_tap(x, what, kind="dialog", y=None):
+    """Take a fresh shot and tap a confirm button only on the screen it belongs to.
+
+    kind="dialog":   two-button OK must be on screen; taps (x, dialog row), else stop.
+    kind="optional": a warning that may not appear; taps OK if the dialog is there,
+                     otherwise taps nothing and lets the caller go on.
+    kind="single":   centre one-button popup at (x, y); taps unless the screen shows
+                     Age Restriction or a two-button dialog (never accept an unknown confirm).
+    Returns False when the caller must stop (confirm_stop.png is saved)."""
+    dk.shot()
+    label, tap = screen.safe_action(Image.open(dk.HERE / "shot.png").convert("RGB"))
+    two = label == "dialog_cancel_ok"
+    if kind == "single":
+        if label not in ("age_restriction", "dialog_cancel_ok", "friend_request"):
+            dk.tap(x, y)
+            return True
+    elif two:
+        dk.tap(x, tap[1])  # OK sits on the same row as the detected Cancel
+        return True
+    elif kind == "optional" and label != "age_restriction":
+        return True
+    dk.shot(dk.HERE / "confirm_stop.png")
+    print(f"stop: before confirm {what}: unsafe screen ({label}), no tap", flush=True)
+    return False
+
+
 def fork_arrow(im):
     """Return (x, y) of the right-most blue fork arrow on the board, or None."""
     W, _ = im.size

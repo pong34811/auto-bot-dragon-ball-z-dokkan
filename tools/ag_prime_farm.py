@@ -1,5 +1,5 @@
 """Farm Prime Battle stage repeatedly (uses lead_farm battle/popup safety).
-usage: py -3.13 ag_prime_farm.py RUNS [DIFF_Y] [STAGE_Y]
+usage: py -3.13 ag_prime_farm.py RUNS [DIFF_Y]   (stage row is found by image match)
 """
 import sys
 import time

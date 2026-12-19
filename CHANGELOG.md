@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow git tags `vX.Y.Z`.
 
+## 0.6.0 - 2026-12-20
+
+Offline regression tests pass (`30 passed`). Not live-tested yet.
+
+- Fixed (ponytail-review): the v0.5.0 confirm checks in `dokkan_awaken.py`, `sa_up.py` and `zawaken.py` stopped every run. Optional warnings ("no-op if none") and one-button OK popups (Super ATK level-up, Skill Orb, Hidden Potential) never look like a two-button dialog, so the scripts always quit mid-flow. One shared `auto.confirm_tap` now handles three cases: a two-button OK must be on screen (taps on the detected row), an optional warning is skipped when absent, and a one-button popup is tapped unless Age Restriction or a two-button dialog shows. Removed the three copied `_confirm_ok`/`img` helpers; friend requests are no longer accepted as a confirm screen.
+- Added test `test_confirm_tap_modes`.
+- `ag_prime_farm.py` usage no longer lists the removed `STAGE_Y` argument.
+- Added `dokkan-team-bardock` 0.3.0: playbook for the Growth event "Battle-Smart Brawlers! Team Bardock" (stages 1-6, medal/orb farming, Dokkan Awaken, Hidden Potential 100%). Draft only; live test pending.
+- Added `skills/dokkan-stages/stages/team-bardock.md`, the progress record for the five recruits and the Stage 6 orb trial.
+
 ## 0.5.0 - 2026-12-19
 
 Offline regression tests pass (`29 passed`). Live test 2026-12-19 (antigravity, right monitor): `lead_farm.py` full run on Fate-Defying Fighter Z-HARD cleared, STA 565 -> 525 over 2 runs, Dragon Stones unchanged at 817. The loss / Give Up path was not exercised (no loss).

@@ -40,6 +40,7 @@ Use this index for the shared safety rules, then open the matching stage record 
 | Tale of Super Warriors [DBS Edition] | [Stage notes](stages/tale-of-super-warriors-dbs.md) | Stages 1–2 `2/2`, Stage 3 `0/2` unlocked |
 | Awakened Power! A Trial Towards New Horizons | [Stage notes](stages/awakened-power-trial.md) | Once per day (Bonus, HARD 40 STA) |
 | Vanguard of the Space Pirate | [Stage notes](stages/vanguard-space-pirate.md) | 3/day, HARD 40 STA. `Low-Class Warrior` restriction was controller-reported; it is not visible in the saved difficulty screenshot, so verify on-screen before changing teams. |
+| Battle-Smart Brawlers! Team Bardock (Growth) | [Stage notes](stages/team-bardock.md) | [dokkan-team-bardock](../dokkan-team-bardock/SKILL.md) · Check medal/orb requirements before farming |
 
 Create new stage records from [the template](stages/_template.md). After a run, record only observed results: difficulty, STA, team, result, medal counter, and any unfamiliar dialog.
 

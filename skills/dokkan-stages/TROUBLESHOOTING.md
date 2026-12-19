@@ -66,6 +66,10 @@ Impact: the stage that was running is lost (only its STA). Dragon Stones are nev
 5. Otherwise: Home START (240,490) -> Quest Dokkan Story (150,397) -> Chapter -> Area,
    read the stage counter, and replay the difficulty that is missing.
 
+### Manual adb taps: add the window offset
+`adb shell input tap` uses screen coordinates, not game-local coordinates. The game window can move (currently x=1253, y=140 on display 0). Read `py -3.13 -c "import dk; print(dk.frame())"` and add its x1/y1 to every tap, or use `py -3.13 dk.py tap X Y SECONDS`, which adds the offset automatically. A raw tap at game-local coordinates will miss the game when the window is not at 0,0.
+The offset is required but was not the cause of the News popup failing to close: `dk.py tap` and raw offset taps both failed. If the game window is behind another full-screen window, bring the game window to front (do not move or resize it) and retry. If a popup still will not close, stop and ask the user; on a single-display setup the right-screen rule needs approval.
+
 ## C. After any stop: what to report
 Stage (Area-stage number and title), difficulty, team, result, Clear Reward x/3, STA, Dragon Stones,
 and the screenshot file name. Save files as `tools/ag_*` (controller) or `tools/claude_*` (lead).
@@ -76,3 +80,12 @@ crop offset 0, bottom-of-screen templates at offset 1. Check both crops (0 and 1
 `band()` report "unknown screen". `tools/claude19/w.py` does this without changing the shared scripts.
 `tools/claude19/chain.py MAX PREFIX` clears the NEW top stage of a "Tale of Super Warriors" list
 again and again on Z-HARD and stops on any dialog, unknown screen, timeout or stage that did not clear.
+
+## Taps do nothing (News Close etc.) but screenshots work
+- Cause (2026-12-20): an invisible translucent WSA window `com.microsoft.windows.homeapp/.../PlaceholderActivity`
+  sat ABOVE the game in Android z-order (freeform task, bounds [640,312][1920,1032]) and was the resumed
+  activity, so it ate every tap inside its rectangle. Offsets and the Windows window order were not the cause.
+- Check: `adb shell am stack list` -> a PlaceholderActivity task listed before the dokkan task, with bounds overlapping it.
+- Fix: `adb shell am stack remove <RootTask id of the PlaceholderActivity>` (it holds no app data), then rerun
+  `dk.py tap`. Never remove the dokkan task or the Home task (type=home).
+- Single monitor is fine: adb input does not need the game window in front on Windows. Do not move/resize it.

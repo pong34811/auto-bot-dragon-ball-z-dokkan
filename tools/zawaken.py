@@ -6,30 +6,14 @@ step2     : Begin -> confirm R/SR warning -> skip level-up -> To Awaken -> Z-Awa
             animations/popups -> back to the list
 usage: py -3.13 zawaken.py step1 X Y | step2
 
-ทุกปุ่มยืนยัน (OK) จะแคปจอเช็กก่อนกด: ถ้าเจอ Age Restriction หรือจอไม่ใช่กล่อง
-ยืนยันสองปุ่ม จะหยุด แคปจอ confirm_stop.png และไม่กด (กันการ์ด SSR/UR โดนกิน,
-ห้ามใช้ EX medal เด็ดขาด).
+ทุกปุ่มยืนยัน (OK) แคปจอเช็กก่อนกดผ่าน auto.confirm_tap: กล่องยืนยันสองปุ่มต้องอยู่บนจอ,
+คำเตือนที่อาจไม่ขึ้นจะข้ามไปถ้าไม่มี, ป๊อปอัป OK ปุ่มเดียวกดได้เว้นแต่เจอ Age Restriction
+หรือกล่องสองปุ่ม; ไม่ผ่านจะหยุด แคปจอ confirm_stop.png และไม่กด (ห้ามใช้ EX medal เด็ดขาด).
 """
 import sys, time
-from PIL import Image
-import dk, screen
+import dk, auto
 
 
-def img():
-    dk.shot()
-    return Image.open(dk.HERE / "shot.png").convert("RGB")
-
-
-def _confirm_ok(im, x, y, what):
-    """แคปจอแล้วเช็กก่อนกดยืนยัน: Age Restriction หรือจอไม่ใช่กล่องยืนยันสองปุ่ม
-    -> หยุด แคปจอ confirm_stop.png, ไม่กด. คืน True ถ้ากดได้."""
-    label, _ = screen.safe_action(im)
-    if label == "age_restriction" or label not in ("dialog_cancel_ok", "friend_request"):
-        dk.shot(dk.HERE / "confirm_stop.png")
-        print(f"stop: ก่อนกดยืนยัน{what} จอไม่ปลอดภัย ({label}), ไม่กด", flush=True)
-        return False
-    dk.tap(x, y)
-    return True
 
 
 def step1(x, y):
@@ -42,8 +26,7 @@ def step1(x, y):
 
 def step2():
     dk.tap(368, 600); time.sleep(4)    # Begin
-    im = img()
-    if not _confirm_ok(im, 328, 540, "คำเตือนคู่ฝึก R/SR"):
+    if not auto.confirm_tap(328, "คำเตือนคู่ฝึก R/SR", "optional"):
         return
     time.sleep(6)
     for _ in range(2):
@@ -52,12 +35,10 @@ def step2():
     dk.tap(380, 612); time.sleep(4)    # Z-Awaken
     for _ in range(6):
         dk.tap(240, 300); time.sleep(2.5)  # skip animation
-    im = img()
-    if not _confirm_ok(im, 240, 440, "ยืนยันศักยภาพซ่อนเร้น"):
+    if not auto.confirm_tap(240, "ยืนยันศักยภาพซ่อนเร้น", "single", 440):
         return
     time.sleep(3)
-    im = img()
-    if not _confirm_ok(im, 240, 457, "ยืนยันออร์บสกิล"):
+    if not auto.confirm_tap(240, "ยืนยันออร์บสกิล", "single", 457):
         return
     time.sleep(3)
     dk.tap(240, 300); time.sleep(3)

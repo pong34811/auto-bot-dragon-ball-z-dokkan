@@ -76,7 +76,7 @@ difficulty row -> friend supporter (first row) -> team tab -> Start!
 | Quest Dokkan Story | (150,397) |
 | Event list | (240,208) |
 | Difficulty rows | y 168 / 298 / 430 / 562 (story: 166 / 298 / 430) |
-| Team tabs on prep screen (y 180) | measured on `ag_today_prep.png`: 1 x78, 2 x~139, 3 x~200, 4 x~260, 5 x~320; "List of Teams" x~395. **Bug:** `play_stage.TEAM_X` has 2: 240 (hits tab 4) and 3: 402 (hits List of Teams), so TEAM 2/3 in the scripts is wrong until fixed. Team 4 is empty now, so `TEAM 4` gives a disabled Start! |
+| Team tabs on prep screen (y 180) | measured on `ag_today_prep.png`: 1 x78, 2 x~139, 3 x~200, 4 x~260, 5 x~320; "List of Teams" x~395. `play_stage.TEAM_X` uses these values since v0.5.0 (before: 2: 240 hit tab 4, 3: 402 hit List of Teams). Team 4 is empty now, so `TEAM 4` gives a disabled Start! |
 | Start! | (385,688) |
 | Auto Map / Auto Battle | (245,700) / (297,700), stays on once set |
 
@@ -168,7 +168,7 @@ Vegeta cards (bot records, not a fresh card check):
 | Job | Command |
 |---|---|
 | One event stage from its difficulty screen | `py -3.13 play_stage.py DIFF_Y TEAM` |
-| Farm an event stage N times | `py -3.13 ts_farm.py RUNS DIFF_Y 250 TEAM` (TEAM defaults to 1; Team 4 is empty and TEAM 2/3 tab x is wrong until `TEAM_X` is fixed, see Controls) |
+| Farm an event stage N times | `py -3.13 ts_farm.py RUNS DIFF_Y 250 TEAM` (TEAM defaults to 1; use TEAM 2 or 3 for the LR PHY Goku lineup; Team 4 is empty) |
 | Story stage, one run | `py -3.13 story_auto.py STAGE_Y DIFF_Y TEAM` |
 | Story stages back to back, stop at first loss | `py -3.13 story_loop.py TEAM STAGE_Y:DIFF_Y ...` |
 | Continue an already-running stage | `py -3.13 auto.py 250 3.0 15` |
