@@ -30,21 +30,39 @@ Current version: **v0.4.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
 | `update_game.py` | checks and safely updates Dokkan through Play Store on WSA; never uninstalls or disables Play Protect |
 | `screen.py`, `tpl_*.png` | known-screen classifier and safe actions used by stage helpers; unknown screens return no action |
 | `test_fail_closed.py` | offline regression tests for unknown-screen stop behavior and known safe taps |
+| `claude19/chain.py`, `claude19/w.py` | `chain.py MAX PREFIX` clears the NEW top event stage on Z-HARD repeatedly and stops on any dialog or failed clear; `w.py` reads 721 px right-monitor screenshots at two crop offsets |
+| `claude19/run1.py`, `claude19/scan.py`, `claude19/seq.sh` | `run1.py`: tap a path to the team screen, press Start!, and watch until done (stops on dialogs); `scan.py`: swipe the event list and save a contact sheet; `seq.sh LOG "out stageY diffY" ...`: run several stages in sequence with a log |
+| `ag_farm_loop.py`, `ag_farm_once.py`, `ag_prime_farm.py`, `ag_wheelo_farm.py`, `ag_scan_box.py` | controller farm loops (event / Prime Battle / Dr. Wheelo) and character-box scan |
 
-## Skill guide
+## Skills (`skills/`)
 
-See [`skills/dokkan-beginner-quests/SKILL.md`](skills/dokkan-beginner-quests/SKILL.md) for the safe Beginner-mission workflow, prerequisites, commands, and verification steps.
+All 10 skills in this repo with their current versions (repo release **v0.4.0**). Start with `dokkan-stages`, then open the linked record for the stage you want to play.
 
-See [`skills/wsa-android-game-bot/SKILL.md`](skills/wsa-android-game-bot/SKILL.md) for the general WSA + adb game-automation procedure (window mapping, screencap, state detection, safety rules). Dokkan UI coordinates and flows are in [`skills/wsa-android-game-bot/references/dokkan-battle.md`](skills/wsa-android-game-bot/references/dokkan-battle.md).
+### Core / environment
+| Skill | Version | What it covers |
+|---|---:|---|
+| [`wsa-android-game-bot`](skills/wsa-android-game-bot/SKILL.md) | 0.3.0 | General WSA + adb game automation: window mapping, screencap, state detection, safety rules, freeze recovery. References: [`dokkan-battle.md`](skills/wsa-android-game-bot/references/dokkan-battle.md) (UI coordinates, battle/Z-Awaken flows), [`dokkan-story-campaign.md`](skills/wsa-android-game-bot/references/dokkan-story-campaign.md) (Quest Dokkan Story loop), [`daily-session-playbook.md`](skills/wsa-android-game-bot/references/daily-session-playbook.md) (full-day order, Scenario OFF, `chain.py`), [`account-status-plan.md`](skills/wsa-android-game-bot/references/account-status-plan.md) (account check + daily plan). |
+| [`dokkan-game-update`](skills/dokkan-game-update/SKILL.md) | 0.1.0 | Safe Play Store update when Dokkan forces an update or shows "Can't install". Age verification is a user-only step. |
 
-See [`skills/dokkan-game-update/SKILL.md`](skills/dokkan-game-update/SKILL.md) for the safe Play Store update workflow. Age verification is a user-only step; automation must stop without tapping its dialog.
+### Stages and progression
+| Skill | Version | What it covers |
+|---|---:|---|
+| [`dokkan-stages`](skills/dokkan-stages/SKILL.md) | 0.3.0 | Stage index and shared rules. Also has [GAME_KNOWLEDGE](skills/dokkan-stages/GAME_KNOWLEDGE.md), [TROUBLESHOOTING](skills/dokkan-stages/TROUBLESHOOTING.md), [BATTLE_IMPROVEMENTS](skills/dokkan-stages/BATTLE_IMPROVEMENTS.md), the [2026-12-19 daily session summary](skills/dokkan-stages/DAILY_SESSION_2026-12-19.md), and one record per event under `stages/`. |
+| [`dokkan-beginner-quests`](skills/dokkan-beginner-quests/SKILL.md) | 0.3.0 | Beginner/GOAL-board missions done safely under supervision. |
 
-## Stage and medal playbooks
+### Characters and teams
+| Skill | Version | What it covers |
+|---|---:|---|
+| [`dokkan-characters`](skills/dokkan-characters/SKILL.md) | 0.1.0 | Notes on some high-rarity cards, one file per card under `characters/`. The full box is not catalogued yet. |
+| [`dokkan-teams`](skills/dokkan-teams/SKILL.md) | 0.1.0 | Team-building rules, how to win stages, and one file per team slot under `teams/`. |
 
-- [Dokkan stage index and shared rules](skills/dokkan-stages/SKILL.md) — read this first, then the linked event record.
-- [Medal farming and Vegeta LR awakening](skills/dokkan-medal-farm-awaken/SKILL.md) — recorded medal chain and safe farming procedure; verify live card/counts before acting.
-- [Terrifying Supervillain Z-HARD](skills/dokkan-terrifying-supervillain-z-hard/SKILL.md) and [SUPER](skills/dokkan-terrifying-supervillain-super/SKILL.md) — Medal A.
-- [Super Saiyan God Medal B](skills/dokkan-super-saiyan-god-medal-b/SKILL.md) — separate event for the LR step.
+### Medal farming and awakening
+| Skill | Version | What it covers |
+|---|---:|---|
+| [`dokkan-medal-farm-awaken`](skills/dokkan-medal-farm-awaken/SKILL.md) | 0.3.0 | Farming medals to Dokkan Awaken a UR toward LR (recorded Vegeta LR chain). Check live card and medal counts before acting. |
+| [`dokkan-terrifying-supervillain-z-hard`](skills/dokkan-terrifying-supervillain-z-hard/SKILL.md) | 0.1.0 | Farming Vegeta Medal A on Terrifying Supervillain Z-HARD. |
+| [`dokkan-terrifying-supervillain-super`](skills/dokkan-terrifying-supervillain-super/SKILL.md) | 0.1.0 | Farming Vegeta Medal A on Terrifying Supervillain SUPER. |
+| [`dokkan-super-saiyan-god-medal-b`](skills/dokkan-super-saiyan-god-medal-b/SKILL.md) | 0.1.0 | Farming Medal B from the Super Saiyan God event (LR step). |
 
 ## Examples
 ```
