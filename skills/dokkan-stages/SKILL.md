@@ -1,7 +1,7 @@
 ---
 name: dokkan-stages
 description: Read the right Dokkan stage guide before playing.
-version: 0.2.0
+version: 0.3.0
 author: Warit (pong34811), Claude, Hermes Agent
 license: MIT
 platforms: [windows]
@@ -26,21 +26,30 @@ Use this index for the shared safety rules, then open the matching stage record 
 |---|---|---|
 | Terrifying Supervillain! / Evil-Stained Divine Power | [Stage notes](stages/terrifying-supervillain.md) | [Z-HARD](../dokkan-terrifying-supervillain-z-hard/SKILL.md) · [SUPER](../dokkan-terrifying-supervillain-super/SKILL.md) |
 | Super Saiyan God event | [Stage notes](stages/super-saiyan-god.md) | [Medal B playbook](../dokkan-super-saiyan-god-medal-b/SKILL.md) |
+| Pride-Staked Awakening (Prime Battle / Vegeta) | [Stage notes](stages/pride-staked-awakening.md) | Historical medal route; check the current Vegeta card record before farming or awakening. |
+| Return of the Sinister Scientist (Prime Battle / Dr. Wheelo) | [Stage notes](stages/sinister-scientist.md) | LR route completed; current card state is in the character catalog. |
 | The Genius Bulma’s Battle Prep | [Stage notes](stages/bulma-battle-prep.md) | Read this record before selecting the event |
 | Big Bucks Hercule Challenge | [Stage notes](stages/hercule-challenge.md) | Read this record before selecting the event |
-| Turtle School's Intensive Training (daily, training items) | [Stage notes](stages/turtle-school-training.md) | Once per day; Z-HARD `play_stage.py 298 4` |
-| Quest Dokkan Story (main story, Auto Map) | [Stage notes](stages/quest-dokkan-story.md) | `story_loop.py 4 STAGE_Y:DIFF_Y ...` |
+| Turtle School's Intensive Training (daily, training items) | [Stage notes](stages/turtle-school-training.md) | Daily stage already cleared on 2026-12-16. Team 4 is empty; TEAM_X for Teams 2/3 is wrong. Do not run the old `play_stage.py 298 4` command until team selection is fixed. |
+| Quest Dokkan Story (main story, Auto Map) | [Stage notes](stages/quest-dokkan-story.md) | Verify the active team first; old `story_loop.py 4 ...` examples refer to the prior Team 4 slot. TEAM_X for Teams 2/3 is wrong until fixed. |
 | Saiyan Saga / Namek Saga story stages | [Stage notes](stages/story-sagas.md) | Check the requested saga, stage number, and difficulty first |
+| Pan's Secret Adventure (Growth, Rank EXP) | [Stage notes](stages/pans-secret-adventure.md) | Limited attempts; HARD cleared |
+| God-Level Intensive Training (Growth, Skill Orbs) | [Stage notes](stages/god-level-intensive-training.md) | Limited attempts; HARD cleared (`1/9` missions) |
+| Venture into the Snowfield! Goku's Gratitude | [Stage notes](stages/snowfield-gokus-gratitude.md) | Special Story; drops `Snowman 2026` (`0/9` missions) |
+| Tale of Super Warriors [GT Edition] | [Stage notes](stages/tale-of-super-warriors-gt.md) | Stage 1 `2/2`, Stage 2 `1/2`; Z-HARD & Stage 3+ open |
+| Tale of Super Warriors [DBS Edition] | [Stage notes](stages/tale-of-super-warriors-dbs.md) | Stages 1–2 `2/2`, Stage 3 `0/2` unlocked |
+| Awakened Power! A Trial Towards New Horizons | [Stage notes](stages/awakened-power-trial.md) | Once per day (Bonus, HARD 40 STA) |
+| Vanguard of the Space Pirate | [Stage notes](stages/vanguard-space-pirate.md) | 3/day, HARD 40 STA. `Low-Class Warrior` restriction was controller-reported; it is not visible in the saved difficulty screenshot, so verify on-screen before changing teams. |
 
 Create new stage records from [the template](stages/_template.md). After a run, record only observed results: difficulty, STA, team, result, medal counter, and any unfamiliar dialog.
 
 ## Start here
 
-Read [GAME_KNOWLEDGE.md](GAME_KNOWLEDGE.md) first: game system, team per stage, all stages played and which script runs each. When a run stops, open [TROUBLESHOOTING.md](TROUBLESHOOTING.md): every problem seen so far with its fix. Planned battle upgrades (Link order, Ki spheres): [BATTLE_IMPROVEMENTS.md](BATTLE_IMPROVEMENTS.md).
+Read [GAME_KNOWLEDGE.md](GAME_KNOWLEDGE.md) first: game system, team per stage, current account status, and scripts. Current per-card facts: [character catalog](../dokkan-characters/SKILL.md). Current team slots and strategy: [team guide](../dokkan-teams/SKILL.md). When a run stops, open [TROUBLESHOOTING.md](TROUBLESHOOTING.md): every problem seen so far with its fix. Planned battle upgrades (Link order, Ki spheres): [BATTLE_IMPROVEMENTS.md](BATTLE_IMPROVEMENTS.md). Latest full-day session summary (Thai): [DAILY_SESSION_2026-12-19.md](DAILY_SESSION_2026-12-19.md).
 
 ## Vegeta status
 
-- Done: LR **"Super Saiyan God of Successive Mutations"** Lv1/150 (35 Evil-Stained + 35 Super Saiyan God medals, no EX medals). Next: level him up with Turtle School training items.
+- Current catalog (2026-12-16): LR STR **"Super Saiyan God of Successive Mutations"** Lv150 (35 Evil-Stained + 35 Super Saiyan God medals, no EX medals). Do not confuse this with the separate LR INT **"Awakened Saiyan Blood"** Super Saiyan Vegeta (Lv58). Do not infer any new Awakening action from these records.
 
 ## Rules for every stage
 

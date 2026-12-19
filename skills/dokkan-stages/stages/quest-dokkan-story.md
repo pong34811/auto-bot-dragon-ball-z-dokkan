@@ -94,3 +94,15 @@ Stage 6's saved screenshot (`tools/ag_a6_s6_hz_end.png`) shows 3/3 despite the s
 | 10. Galactic Overlord Frieza | NEW (not attempted) | Not attempted | Not attempted | 0/3 |
 
 The earlier summary listed stage 10 as locked, but `tools/ag_a8_s9_norm_end.png` shows it marked **NEW** at 0/3 after stage 9 NORMAL. No stage 10 run was reported.
+
+## Chapter 1–3 Live Status (verified 2026-12-16)
+
+- **Chapter 1:** `CLEARED!` (all Areas 1–9 completed).
+- **Chapter 2:**
+  - `Area 10: Red Ribbon Machinations` — `CLEARED!`
+  - `Area 11: Unknown Saiyans` — `CLEARED!`
+  - `Area 12: Terror Returns`:
+    - `1.`–`4.` `CLEARED!` (`3/3`)
+    - `5. Exquisite Team-Up`: `1/3` (HARD & Z-HARD remaining = +2 Dragon Stones)
+    - `6. Explosive Power`: `0/3` `NEW` (NORMAL, HARD, Z-HARD remaining = +3 Dragon Stones)
+- **Chapter 3:** `NEW` (unlocked and ready to play; `RANK EXP x2.0` active).

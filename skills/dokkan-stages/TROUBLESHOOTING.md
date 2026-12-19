@@ -69,3 +69,10 @@ Impact: the stage that was running is lost (only its STA). Dragon Stones are nev
 ## C. After any stop: what to report
 Stage (Area-stage number and title), difficulty, team, result, Clear Reward x/3, STA, Dragon Stones,
 and the screenshot file name. Save files as `tools/ag_*` (controller) or `tools/claude_*` (lead).
+
+## D. Popups or buttons are not recognised although they are on screen (found 2026-12-19)
+The right-monitor window gives a **721 px** high image, not 720. Top-of-screen templates match at
+crop offset 0, bottom-of-screen templates at offset 1. Check both crops (0 and 1), or `screen.py` /
+`band()` report "unknown screen". `tools/claude19/w.py` does this without changing the shared scripts.
+`tools/claude19/chain.py MAX PREFIX` clears the NEW top stage of a "Tale of Super Warriors" list
+again and again on Z-HARD and stops on any dialog, unknown screen, timeout or stage that did not clear.

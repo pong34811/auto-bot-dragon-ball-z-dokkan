@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow git tags `vX.Y.Z`.
 
+## 0.4.0 - 2026-12-19
+
+- Added the 2026-12-19 daily session summary ([DAILY_SESSION_2026-12-19.md](skills/dokkan-stages/DAILY_SESSION_2026-12-19.md)): 57+ clears with no losses, Rank 143 -> 153, Dragon Stones 650 -> 813, with no Dragon Stones spent.
+- Added stage records for all four Tale of Super Warriors sagas (GT, DBS, DBZ, DB), Pan's Secret Adventure, God-Level Intensive Training, Snowfield, Awakened Power Trial, and Vanguard of the Space Pirate. Updated the story, Turtle School, and Pride-Staked Awakening records.
+- Added the `dokkan-characters` card catalog and the `dokkan-teams` team guide.
+- `dokkan-stages` 0.3.0: TROUBLESHOOTING now covers 721 px right-monitor screenshots (two crop offsets). GAME_KNOWLEDGE and BATTLE_IMPROVEMENTS were refreshed.
+- Added helper scripts: `tools/claude19/` (`chain.py MAX PREFIX` event chain runner, `w.py` two-offset screen reader, `run1.py`, `scan.py`, `seq.sh`), `tools/adbtest/`, and the `ag_*` farm/scan loops.
+- Synced the `wsa-android-game-bot` skill (0.3.0), which adds a daily-session playbook reference.
+- Known open bugs: `story_auto.py` still stalls on the "Clear Reward" band (tap 240,400), and team-tab x positions need fixing.
+- `.gitignore`: screenshots and logs in tool subfolders and the `tools/box_cards/` account captures are excluded.
+
 ## 0.3.0 - 2026-12-16
 
 - Added the [stage index](skills/dokkan-stages/SKILL.md), event records, medal-farming guide, and difficulty playbooks for Terrifying Supervillain and Super Saiyan God.

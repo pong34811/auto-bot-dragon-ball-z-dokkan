@@ -9,5 +9,11 @@ tools/*.out
 tools/*.err
 # stage screenshots / account captures must not be committed
 tools/shots/
+# screenshots/logs in tool subfolders (keep tpl_*.png templates)
+tools/**/*.png
+!tools/**/tpl_*.png
+tools/**/*.log
+# card box captures show account data
+tools/box_cards/
 __pycache__/
 *.pyc
