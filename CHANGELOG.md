@@ -4,7 +4,7 @@ All notable changes to this project are documented here. Versions follow git tag
 
 ## 0.5.0 - 2026-12-19
 
-Offline regression tests pass (`29 passed`); live test pending.
+Offline regression tests pass (`29 passed`). Live test 2026-12-19 (antigravity, right monitor): `lead_farm.py` full run on Fate-Defying Fighter Z-HARD cleared, STA 565 -> 525 over 2 runs, Dragon Stones unchanged at 817. The loss / Give Up path was not exercised (no loss).
 
 ### Safety
 - **Dragon Stone / Give Up protection (`tools/auto.py`, `tools/screen.py`, `tools/tpl_give_up.png`):** `auto.main()` now stops without tapping on two consecutive two-button dialogs. `auto.dialog_choice()` taps right (`328`) only when `screen.match_template(im, "give_up")` matches. Added `give_up` template cropped from `tools/ag_w46_abandon.png` (Abandon Quest dialog, not yet verified against the post-Continue `Give Up?` screen; if they differ, the bot stops instead of tapping). `continue_stone` is not added yet (no saved screenshot). `screen.py` scanner now skips corrupt PNG files.
@@ -28,7 +28,7 @@ Offline regression tests pass (`29 passed`); live test pending.
 
 ### Validation & open items
 - Offline: `cd tools && py -3.13 -m pytest -q test_fail_closed.py` — `29 passed in 0.47s`.
-- Live game: **live test pending** (antigravity has not posted a live test result for these edits yet).
+- Live game: stage runs passed (see top). The first run stopped fail-closed on the new result screen (`attempt_again` diff 29.5 > 25), so the `attempt_again` threshold in `tools/screen.py` is now 35 (no saved screenshot falls between 25 and 45). Give Up? after a loss is still unverified.
 - `tools/lead_farm.py`, `tools/ts_farm.py`, and `tools/ag_farm_loop.py` still use fixed `stage_y` (no saved stage-title reference PNG yet).
 - `tools/ag_prime_farm.py` still checks `(258, 178)` for team 4 (left untouched pending controller confirmation); `tools/ts_farm.py` error text still says `1, 2, 3 or 4`.
 
