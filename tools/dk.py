@@ -5,7 +5,7 @@ usage:
   py -3.13 dk.py tap X Y [wait_s]        # tap then (optional) wait, then shot
   py -3.13 dk.py swipe X1 Y1 X2 Y2 [ms]  # swipe/drag
 """
-import io, re, subprocess, sys, time
+import io, os, re, subprocess, sys, time
 from pathlib import Path
 from PIL import Image
 
@@ -32,11 +32,11 @@ def ensure_awake(timeout=60):
     global _last_wake
     if time.time() - _last_wake < 20:
         return
-    _last_wake = time.time()
     if "mWakefulness=Awake" not in sh("shell", "dumpsys power | grep mWakefulness=", timeout=timeout):
         sh("shell", "input", "keyevent", "224")
         sh("shell", "svc", "power", "stayon", "true")
         time.sleep(3)
+    _last_wake = time.time()  # ตั้งหลัง adb สำเร็จเท่านั้น; ถ้า adb ผิดพลาดจะได้ลองใหม่ครั้งถัดไป
 
 
 def frame(timeout=60):
@@ -93,6 +93,7 @@ def _window_image():
 
 
 def shot(path=HERE / "shot.png"):
+    path = Path(path)
     try:
         coords = frame(timeout=15)
     except subprocess.TimeoutExpired:
@@ -111,14 +112,21 @@ def shot(path=HERE / "shot.png"):
                 break
             png = None  # transient "Status: 5" etc.: one quick retry, then fallback
             time.sleep(2)
+    img = None
     if png is not None:
-        img = Image.open(io.BytesIO(png)).crop((x1, y1, x2, y2))
-    else:
+        try:
+            img = Image.open(io.BytesIO(png)).crop((x1, y1, x2, y2))
+        except Exception:
+            img = None  # PNG ขาดกลางไฟล์ -> ใช้ภาพหน้าต่างแทน
+    if img is None:
         try:
             img = _window_image()
         except Exception as e:
             raise WsaFrozenError(f"WSA_FROZEN: screencap failed and window capture unavailable ({e})") from e
-    img.save(path)
+    # เขียนไฟล์ตัวกลางแล้วค่อยแทนที่: กันอีกโปรเซสอ่าน shot.png ขณะกำลังเขียน (ครึ่งไฟล์)
+    tmp = path.with_name(path.stem + ".tmp" + path.suffix)
+    img.save(tmp)
+    os.replace(tmp, path)
     print(path)
 
 

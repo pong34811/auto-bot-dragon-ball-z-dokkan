@@ -9,7 +9,7 @@ from PIL import Image, ImageChops, ImageStat
 HERE = Path(__file__).resolve().parent
 
 TEMPLATES = {
-    "attempt_again": ((80, 662, 222, 694), HERE / "tpl_attempt_again.png", 25.0),
+    "attempt_again": ((80, 662, 222, 694), HERE / "tpl_attempt_again.png", 35.0),
     "result_ok": ((255, 662, 402, 694), HERE / "tpl_result_ok.png", 25.0),
     "result_ok_single": ((180, 662, 300, 694), HERE / "tpl_result_ok_single.png", 25.0),
     "dokkan_pass_ok": ((168, 544, 312, 580), HERE / "tpl_dokkan_pass_ok.png", 20.0),
@@ -24,6 +24,7 @@ TEMPLATES = {
     "ko": ((130, 325, 350, 405), HERE / "tpl_ko.png", 25.0),
     "cutscene_skip": ((400, 6, 472, 38), HERE / "tpl_cutscene_skip.png", 25.0),
     "battle_results": ((55, 22, 230, 46), HERE / "tpl_battle_results.png", 25.0),
+    "give_up": ((60, 250, 420, 385), HERE / "tpl_give_up.png", 20.0),
 }
 
 
@@ -80,7 +81,8 @@ def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
       never Attempt Again.
     - friend_request / dialog_cancel_ok: returns left Cancel/No (150, y), never
       accepts Dragon Stone Continue or unknown confirmations.
-    - give_up: shares the grey-left/orange-right layout; callers may tap OK
+    - give_up: template "give_up" (Abandon Quest, from ag_w46_abandon.png) is the
+      ONLY proof that the right button is Give Up; callers may tap OK
       (328, y) ONLY immediately after pressing No on Continue-with-Dragon-Stone.
     """
     if match_template(im, "age_restriction"):
@@ -127,7 +129,10 @@ if __name__ == "__main__":
     for p in sorted(HERE.glob("*.png")):
         if p.name.startswith("tpl_"):
             continue
-        im = Image.open(p).convert("RGB")
+        try:
+            im = Image.open(p).convert("RGB")
+        except Exception:
+            continue
         if im.size != (480, 720):
             continue
         label, tap = safe_action(im)

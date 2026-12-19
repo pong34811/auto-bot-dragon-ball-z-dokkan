@@ -19,7 +19,8 @@ def attempt(x, y):
     if story_run.screen() != "difficulty":
         print(x, y, "stop: Attempt did not open a difficulty screen", flush=True)
         return False
-    play_stage.run(300)                  # second row = Z-HARD
+    if not play_stage.run(300):          # second row = Z-HARD; หยุดเมื่อไม่ผ่าน
+        print(x, y, "stop: stage not cleared", flush=True); return False
     print(x, y, "played", flush=True)
     return True
 

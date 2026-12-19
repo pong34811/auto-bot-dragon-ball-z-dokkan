@@ -14,17 +14,19 @@ _shot = dk.shot
 
 
 def _safe_shot(*a, **k):
-    """adb screencap sometimes returns a broken PNG: retry instead of crashing the run."""
+    """adb screencap sometimes returns a broken PNG: retry instead of crashing the run.
+
+    WsaFrozenError (WSA/adb ตายจริง) ต้องส่งต่อทันที ไม่ลองซ้ำ 20 รอบจนรอเกือบ 20 นาที."""
     for i in range(20):
         try:
             return _shot(*a, **k)
+        except dk.WsaFrozenError:
+            raise
         except (Exception, SystemExit) as e:
             print("shot retry:", type(e).__name__, flush=True)
             time.sleep(2)
     return _shot(*a, **k)
 
-
-dk.shot = _safe_shot
 
 
 def single_ok(im):
@@ -51,7 +53,7 @@ auto.classify_image = _classify_image
 
 
 def img():
-    dk.shot()
+    _safe_shot()
     return Image.open(dk.HERE / "shot.png").convert("RGB")
 
 
@@ -60,6 +62,26 @@ def on_prime_stage_list(im):
     r, g, b = im.getpixel((260, 620))
     r2, g2, b2 = im.getpixel((95, 610))
     return r > 200 and 80 < g < 180 and b < 45 and min(r2, g2, b2) > 200
+
+
+def find_text_y(im, ref_path, crop, search, y_offset=0, threshold=0.93):
+    """หาแถวด่านจากภาพตัวอย่าง (ref_path) ในภาพจอสด; คืน y ที่ควรแตะ หรือ None ถ้าไม่เจอ.
+
+    y_offset ปรับจุดแตะให้ตรงตัวอักษร (แต่ละภาพตัวอย่างต่างกัน). cv2/himport หยิบเอา
+    ตอนใช้จริง จึงไม่ทำให้ lead_farm ต้องมี cv2 ติดตั้งตอน import."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+    ref = cv2.cvtColor(np.array(Image.open(ref_path).convert("RGB")), cv2.COLOR_RGB2GRAY)
+    x1, y1, x2, y2 = crop
+    tpl = ref[y1:y2, x1:x2]
+    live = cv2.cvtColor(np.array(im.convert("RGB")), cv2.COLOR_RGB2GRAY)
+    sx1, sy1, sx2, sy2 = search
+    scores = cv2.matchTemplate(live[sy1:sy2, sx1:sx2], tpl, cv2.TM_CCOEFF_NORMED)
+    _, score, _, pt = cv2.minMaxLoc(scores)
+    if score < threshold:
+        return None
+    return sy1 + pt[1] + tpl.shape[0] // 2 + y_offset
 
 
 def next_arrow(im):
@@ -96,17 +118,20 @@ def battle():
         im = img()
         label = screen.safe_action(im)[0]
         if label == "age_restriction":
-            return "stuck"  # before band/next_arrow taps below: never tap on the age check
+            return "stuck"  # before any tap below: never tap on the age check
         if label == "event_stage_list" or on_prime_stage_list(im):
             return "clear"
+        # กล่องสองปุ่ม (Continue? / Give Up?) ต้องเช็กก่อน band/next_arrow และเรียกครั้งเดียว:
+        # กันติดลูป Continue?↔Give Up? จนเผลอกดขวาเสีย Dragon Stone
+        y = auto.two_button_dialog(im)
+        if y:
+            play_stage.give_up(); return "lost"
         # Rank-up / clear-reward banners can appear before the battle flow is settled.
         # TROUBLESHOOTING.md documents the centre tap for these known dark-band notices.
         if band.band(im):
             dk.tap(240, 400); time.sleep(3); continue
         if next_arrow(im):
             dk.tap(240, 400); time.sleep(3); continue
-        if auto.two_button_dialog(im):
-            play_stage.give_up(); return "lost"
         return "stuck"
     return "stuck"
 

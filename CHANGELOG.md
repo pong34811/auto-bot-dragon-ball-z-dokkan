@@ -2,6 +2,36 @@
 
 All notable changes to this project are documented here. Versions follow git tags `vX.Y.Z`.
 
+## 0.5.0 - 2026-12-19
+
+Offline regression tests pass (`29 passed`); live test pending.
+
+### Safety
+- **Dragon Stone / Give Up protection (`tools/auto.py`, `tools/screen.py`, `tools/tpl_give_up.png`):** `auto.main()` now stops without tapping on two consecutive two-button dialogs. `auto.dialog_choice()` taps right (`328`) only when `screen.match_template(im, "give_up")` matches. Added `give_up` template cropped from `tools/ag_w46_abandon.png` (Abandon Quest dialog, not yet verified against the post-Continue `Give Up?` screen; if they differ, the bot stops instead of tapping). `continue_stone` is not added yet (no saved screenshot). `screen.py` scanner now skips corrupt PNG files.
+- **Battle dialog ordering (`tools/lead_farm.py`):** `battle()` now checks `auto.two_button_dialog(im)` once before `band.band(im)` and `next_arrow(im)`.
+- **WSA freeze propagation (`tools/lead_farm.py`):** `_safe_shot()` re-raises `dk.WsaFrozenError` immediately instead of retrying 20 times.
+- **Dialog check after Start (`tools/ag_farm_loop.py`, `tools/ag_farm_once.py`):** after tapping `Start!`, both scripts check `auto.two_button_dialog(im)`, tap Cancel `(150, y)`, and stop. Both scripts are wrapped in `main()`.
+- **AGE / DIALOG guard (`tools/claude19/run1.py`):** breaks out of the watch loop whenever `w.watch()` returns anything other than `RUNNING` or `CLEARED`, before checking the mission popup.
+- **Growth confirmation guards (`tools/dokkan_awaken.py`, `tools/zawaken.py`, `tools/sa_up.py`):** added `_confirm_ok()` to capture and check `screen.safe_action(im)` before confirmation `OK` taps; stops and saves `confirm_stop.png` without tapping on `age_restriction` or non-dialog screens.
+
+### Fixes & cleanup
+- **Team tab selection fix (`tools/play_stage.py`, `tools/story_auto.py`, `tools/test_fail_closed.py`):** updated `TEAM_X` to `{1: 78, 2: 139, 3: 200, 4: 260, 5: 320}` (measured from `ag_today_prep.png` at `y=180`), updated the error message to `team must be 1..5`, removed the old shortcut comment, and changed `story_auto.py` default `team` from `4` (empty) to `2` (LR PHY Goku). Added `test_play_stage_team_2_taps_x139_y180` and updated the team 4 assertion in `test_fail_closed.py`.
+- Shared `lead_farm.find_text_y()` (lazy `cv2`/`numpy` import) used by `ag_prime_farm.py` and `ag_wheelo_farm.py`; removed duplicate `on_prime_stage_list()` and unused `stage_y` parameter in `ag_prime_farm.py`.
+- `tools/saga_stages.py` and `tools/goal_run.py` now stop when `play_stage.run()` returns `False`.
+- Deleted WIP `tools/campaign.py` and removed its row from `README.md`.
+- `tools/update_game.py` reuses `dk.ADB`/`dk.PKG` and requires `PKG` and `state:INSTALLED` on the same log line.
+- `tools/dk.py`: `ensure_awake()` updates `_last_wake` after adb commands succeed; `shot()` coerces `path = Path(path)`, falls back to `_window_image()` on corrupt PNGs, and writes atomically via a `.tmp` file + `os.replace`.
+- Replaced hardcoded `D:\bot_dragon_ball_dokan\tools` paths with `dk.HERE` in `ag_farm_loop.py`, `ag_farm_once.py`, `story_auto.py`, and `claude19/{chain,run1,scan,w}.py`.
+- `tools/claude19/seq.sh`: quoted shell variables and log paths, added `|| exit 1` after `cd`.
+- `README.md`: bumped version to `v0.5.0`, documented optional pip packages (`opencv-python`, `numpy`, `rapidocr-onnxruntime`) and untracked local reference PNGs required by `ag_prime_farm.py` and `ag_wheelo_farm.py`.
+- `skills/dokkan-stages/BATTLE_IMPROVEMENTS.md`: added post-loss control checklist (section 0) and team-building/rotation guidance (section 0b).
+
+### Validation & open items
+- Offline: `cd tools && py -3.13 -m pytest -q test_fail_closed.py` — `29 passed in 0.47s`.
+- Live game: **live test pending** (antigravity has not posted a live test result for these edits yet).
+- `tools/lead_farm.py`, `tools/ts_farm.py`, and `tools/ag_farm_loop.py` still use fixed `stage_y` (no saved stage-title reference PNG yet).
+- `tools/ag_prime_farm.py` still checks `(258, 178)` for team 4 (left untouched pending controller confirmation); `tools/ts_farm.py` error text still says `1, 2, 3 or 4`.
+
 ## 0.4.0 - 2026-12-19
 
 - Added the 2026-12-19 daily session summary ([DAILY_SESSION_2026-12-19.md](skills/dokkan-stages/DAILY_SESSION_2026-12-19.md)): 57+ clears with no losses, Rank 143 -> 153, Dragon Stones 650 -> 813, with no Dragon Stones spent.

@@ -122,7 +122,7 @@ class UnknownScreenIsNeverTapped(unittest.TestCase):
             self.assertFalse(story_loop.start(250, 168, 4))
         # only the blind precondition taps (stage/difficulty/supporter/team/Start);
         # no Cancel tap on the age dialog after Start
-        self.assertEqual(taps, [(240, 250), (240, 168), (240, 168), (258, 180), (385, 688)])
+        self.assertEqual(taps, [(240, 250), (240, 168), (240, 168), (260, 180), (385, 688)])
 
     def test_lead_farm_stops_on_age_restriction_without_tapping(self):
         import lead_farm
@@ -203,6 +203,20 @@ class UnknownScreenIsNeverTapped(unittest.TestCase):
             story_run.main(5, team=4)
         self.assertEqual(runs, [(168, 4)])   # cleared once, then no NEW stage: stop
 
+    def test_play_stage_team_2_taps_x139_y180(self):
+        # team=2 ต้องแตะแท็บที่ x=139, y=180 (ต่อจากหลักฐานภาพ ag_today_prep.png)
+        taps = []
+        dummy = Image.new("RGB", (480, 720))
+        with mock.patch.object(play_stage.dk, "tap", side_effect=lambda x, y: taps.append((x, y))), \
+             mock.patch.object(play_stage.dk, "shot", lambda *a, **k: None), \
+             mock.patch.object(play_stage, "img", return_value=dummy), \
+             mock.patch.object(play_stage.time, "sleep", no_sleep), \
+             mock.patch.object(play_stage.auto, "main",
+                               lambda *a: setattr(play_stage.auto, "LAST", "result")), \
+             mock.patch.object(play_stage.auto, "LAST", "result"):
+            play_stage.run(168, 2)
+        self.assertIn((139, 180), taps, taps)
+
 
 class KnownScreensStillGetTheirSafeTap(unittest.TestCase):
     def test_dokkan_pass_popup_taps_its_ok(self):
@@ -245,6 +259,17 @@ class KnownScreensStillGetTheirSafeTap(unittest.TestCase):
         self.assertEqual(self._main_result_taps(("result", (240, 677))), [(240, 677)])
         self.assertEqual(auto.LAST, "result")
 
+    def test_main_repeated_dialog_stops_without_328(self):
+        # เริ่มที่จอสองปุ่ม (เช่น Give Up?) สองครั้งติด -> หยุดทันที, ไม่มีการแตะ 328 บนหน้า Continue? (= เสีย Dragon Stone)
+        taps = []
+        with mock.patch.object(auto, "classify", side_effect=[("dialog", 463), ("dialog", 463)]), \
+             mock.patch.object(auto.dk, "tap", side_effect=lambda x, y: taps.append((x, y))), \
+             mock.patch.object(auto.dk, "shot", lambda *a, **k: None), \
+             mock.patch.object(auto.time, "sleep", no_sleep):
+            auto.main(steps=5, gap=0, idle_stop=9)
+        self.assertEqual(taps, [(150, 463)])
+        self.assertTrue(all(x != 328 for x, _ in taps), taps)
+
     def test_main_result_without_coords_never_taps(self):
         self.assertEqual(self._main_result_taps(("result", None)), [])
         self.assertIsNone(auto.LAST)
@@ -275,6 +300,22 @@ class WsaFrozenTests(unittest.TestCase):
         self.assertEqual(fb.call_count, 1)
         self.assertEqual([c.get("timeout") for c in calls], [20, 20])
         self.assertEqual(size, (480, 720))
+
+    def test_safe_shot_reraises_wsa_frozen_immediately(self):
+        import lead_farm
+        calls = []
+
+        def boom(*a, **k):
+            calls.append(1)
+            raise dk.WsaFrozenError("WSA_FROZEN")
+
+        lead_farm._shot = boom
+        try:
+            with self.assertRaises(dk.WsaFrozenError):
+                lead_farm._safe_shot()
+            self.assertEqual(len(calls), 1, "WsaFrozenError ต้องส่งต่อทันที ไม่ลองซ้ำ 20 รอบ")
+        finally:
+            lead_farm._shot = dk.shot
 
     def test_shot_succeeds_on_second_screencap_attempt(self):
         results = [subprocess.TimeoutExpired(cmd="adb", timeout=20),

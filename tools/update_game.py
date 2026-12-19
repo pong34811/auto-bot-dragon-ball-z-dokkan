@@ -10,8 +10,9 @@ import re, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ADB = [str(HERE / "platform-tools" / "adb.exe"), "-s", "127.0.0.1:58526"]
-PKG = "com.bandainamcogames.dbzdokkanww"
+import dk
+ADB = dk.ADB      # adb binary + target ของ dk (ไม่สร้างซ้ำ)
+PKG = dk.PKG      # ชื่อแพ็กเกจ Dokkan ของ dk
 
 
 def sh(*args, timeout=30):
@@ -79,7 +80,7 @@ def try_update(before):
     for _ in range(36):  # up to ~6 min
         time.sleep(10)
         log = sh("logcat", "-d", "-s", "Finsky:*", "Finsky:background:*", timeout=40)
-        if f"{PKG}" in log and "state:INSTALLED" in log:
+        if any(f"{PKG}" in line and "state:INSTALLED" in line for line in log.splitlines()):
             print(f"UPDATED {before} -> {version()}")
             return 0
         if "INSTALL_FAILED" in log or "status_code=6002" in log or "INSTALL_ERROR" in log:

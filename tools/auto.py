@@ -49,17 +49,28 @@ def two_button_dialog(im):
     return screen.two_button_dialog(im)
 
 
+def _give_up_ok(im):
+    """กดขวา (328) ได้เฉพาะจอ 'Give Up?' เท่านั้น: คุ้มครองไม่ให้กด Continue? จนเสีย Dragon Stone.
+
+    เทมเพลตชื่อ "give_up" จะถูกเติมใน screen.TEMPLATES โดย antigravity. ถ้ายังไม่มี
+    คืน False = ไม่กด = fail closed ซึ่งถูกต้อง."""
+    return "give_up" in screen.TEMPLATES and screen.match_template(im, "give_up")
+
+
 def dialog_choice(im, no_pressed):
     """Button for a two-button dialog without ever accepting the first one.
 
     A lost battle shows 'Continue?' (No, left) and then 'Give Up?' (OK, right): only the
-    second dialog in a row may get OK, and OK there costs nothing. Returns
+    second dialog in a row may get OK, and only when it is really the Give Up screen
+    (กดขวา 328 = OK บน Give Up? เท่านั้น, ไม่มีค่าใช้จ่าย). Returns
     (x, y, next_no_pressed) or None."""
     y = two_button_dialog(im)
     if not y:
         return None
     if no_pressed:
-        return 328, y, False
+        if _give_up_ok(im):
+            return 328, y, False
+        return None  # ไม่ใช่จอ Give Up? -> หยุด ไม่กดขวา
     return 150, y, True
 
 
@@ -124,6 +135,7 @@ def main(steps=40, gap=3.0, idle_stop=4):
     global LAST
     LAST = None
     idle = 0
+    dialog_streak = 0  # dialog สองปุ่มซ้ำติดกัน = หยุด ไม่แตะ (กัน Continue?↔Give Up? สลับจนกดขวาเสีย Stone)
     for i in range(steps):
         s, arg = classify()
         if s == "age_restriction":
@@ -137,10 +149,15 @@ def main(steps=40, gap=3.0, idle_stop=4):
             time.sleep(gap)
             break
         if s == "dialog":
+            dialog_streak += 1
+            if dialog_streak >= 2:
+                print(i, "stop: repeated two-button dialog, no tap", flush=True)
+                break
             dk.tap(150, arg); idle = 0   # Cancel: never accept unknown confirmations
             print(i, "dialog: Cancel", flush=True)
             time.sleep(gap)
             continue
+        dialog_streak = 0
         if s == "close" and arg:
             dk.tap(*arg); idle = 0
         elif s == "fork":

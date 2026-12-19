@@ -2,7 +2,7 @@
 
 Auto-play helper for Dragon Ball Z Dokkan Battle running on WSA-Next (Android 15 for Windows), driven through adb.
 
-Current version: **v0.4.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
+Current version: **v0.5.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Setup
 1. Turn on adb (localhost only): `"C:\Program Files\WSA-Next\WSA-Next.exe" developer-mode on`
@@ -10,6 +10,9 @@ Current version: **v0.4.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
 2. Download Android SDK Platform-Tools and unzip to `tools/platform-tools/` (not in git).
 3. `tools/platform-tools/adb.exe connect 127.0.0.1:58526`
 4. Python 3.13 with Pillow (`py -3.13 -m pip install pillow`).
+   - Optional (only for the scripts below):
+     - `py -3.13 -m pip install opencv-python numpy` (`ag_prime_farm.py`, `ag_wheelo_farm.py` via `lead_farm.find_text_y`)
+     - `py -3.13 -m pip install rapidocr-onnxruntime` (`ag_farm_loop.py`, imported as `rapidocr_onnxruntime`)
 5. Start Dokkan in WSA (window must be open; it renders at 480x720).
 
 ## Scripts (`tools/`)
@@ -17,7 +20,6 @@ Current version: **v0.4.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
 |---|---|
 | `dk.py` | tap / swipe / screenshot in game-local coordinates (0..480 x 0..720) |
 | `auto.py` | plays a visible in-stage run; unknown screens stop without tapping; keep live supervision |
-| `campaign.py` | opens the next story stage and runs `auto.py` (WIP: Start button detection not working yet) |
 | `tpl_item.png`, `tpl_phase.png` | image templates for "in stage" and "battle" detection |
 | `zawaken.py` | trains a unit to max and Z-Awakens |
 | `sa_up.py` | levels Super ATK with duplicate cards |
@@ -32,11 +34,11 @@ Current version: **v0.4.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
 | `test_fail_closed.py` | offline regression tests for unknown-screen stop behavior and known safe taps |
 | `claude19/chain.py`, `claude19/w.py` | `chain.py MAX PREFIX` clears the NEW top event stage on Z-HARD repeatedly and stops on any dialog or failed clear; `w.py` reads 721 px right-monitor screenshots at two crop offsets |
 | `claude19/run1.py`, `claude19/scan.py`, `claude19/seq.sh` | `run1.py`: tap a path to the team screen, press Start!, and watch until done (stops on dialogs); `scan.py`: swipe the event list and save a contact sheet; `seq.sh LOG "out stageY diffY" ...`: run several stages in sequence with a log |
-| `ag_farm_loop.py`, `ag_farm_once.py`, `ag_prime_farm.py`, `ag_wheelo_farm.py`, `ag_scan_box.py` | controller farm loops (event / Prime Battle / Dr. Wheelo) and character-box scan |
+| `ag_farm_loop.py`, `ag_farm_once.py`, `ag_prime_farm.py`, `ag_wheelo_farm.py`, `ag_scan_box.py` | controller farm loops (event / Prime Battle / Dr. Wheelo) and character-box scan. Note: `ag_prime_farm.py` and `ag_wheelo_farm.py` rely on local reference PNGs not tracked in Git (`ag_stage_list_check.png`, `ag_event_stages.png`, `dw156_event_list.png`, `dw155_stage2_select.png`) until converted to `tpl_*.png` |
 
 ## Skills (`skills/`)
 
-All 10 skills in this repo with their current versions (repo release **v0.4.0**). Start with `dokkan-stages`, then open the linked record for the stage you want to play.
+All 10 skills in this repo with their current versions (repo release **v0.5.0**). Start with `dokkan-stages`, then open the linked record for the stage you want to play.
 
 ### Core / environment
 | Skill | Version | What it covers |

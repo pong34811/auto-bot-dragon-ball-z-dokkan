@@ -82,7 +82,7 @@ if __name__ == "__main__":
             for i in range(0, len(a), 3):
                 dk.tap(a[i], a[i+1]); time.sleep(a[i+2])
             r = "ok"
-        dk.shot(rf"D:\bot_dragon_ball_dokan\tools\claude19\{out}.png")
+        dk.shot(dk.HERE / "claude19" / f"{out}.png")
     print(r, {k: seen.count(k) for k in set(seen)})
 
 

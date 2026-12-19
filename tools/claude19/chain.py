@@ -1,8 +1,8 @@
 """chain.py MAX PREFIX: clear the NEW top stage of a Tale list, one after another.
 Stops on anything unexpected: no NEW badge, wrong rows, dialog, age, idle, timeout, or the same stage still on top (= not cleared)."""
 import sys, io, time, contextlib
-sys.path.insert(0, r"D:\bot_dragon_ball_dokan\tools\claude19")
 import w, dk
+sys.path.insert(0, str(dk.HERE / "claude19"))
 from PIL import ImageChops, ImageStat
 n, pre = int(sys.argv[1]), sys.argv[2]
 red = lambda p: p[0] > 130 and p[1] < 70 and p[2] < 70

@@ -5,8 +5,8 @@ stage result -> OK, two-button dialog -> defeat flow (No, then Give Up OK; never
 Board and battle are left to the game. Prints CLEARED / LOST / STOP.
 """
 import sys, time, hashlib, subprocess
-sys.path.insert(0, r"D:\bot_dragon_ball_dokan\tools")
 import dk, screen, play_stage, auto
+sys.path.insert(0, str(dk.HERE))
 from band import band
 
 _orig = screen.safe_action
@@ -59,7 +59,7 @@ def watch(limit_s=1500):
 def cli():
     try:
         if len(sys.argv) > 2:
-            team = int(sys.argv[3]) if len(sys.argv) > 3 else 4
+            team = int(sys.argv[3]) if len(sys.argv) > 3 else 2  # チーム 4 ว่างเปล่า เลือกทีม 2 เป็นค่าเริ่มต้น
             dk.tap(240, int(sys.argv[1])); time.sleep(5)
             dk.tap(240, int(sys.argv[2])); time.sleep(6)
             dk.tap(240, 168); time.sleep(6)

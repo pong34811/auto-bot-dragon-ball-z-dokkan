@@ -34,7 +34,8 @@ def main(top, diff_y, stages):
         if not open_stage(top, n):
             print(n, "stop: difficulty screen did not open", flush=True); return
         dk.shot(dk.HERE / f"stage_{n}.png")      # proof of which stage was opened
-        play_stage.run(diff_y)
+        if not play_stage.run(diff_y):
+            print(n, "stop: stage not cleared (defeat/out of STA/unknown)", flush=True); return
         print(n, "played", flush=True)
     story_run.back_to_list()
 
