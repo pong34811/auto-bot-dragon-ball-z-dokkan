@@ -6,20 +6,8 @@ Board and battle are left to the game. Prints CLEARED / LOST / STOP.
 """
 import sys, time, hashlib, subprocess
 import dk, screen, play_stage, auto
-sys.path.insert(0, str(dk.HERE))
-from band import band
 
-_orig = screen.safe_action
-
-
-def safe_action(im):
-    label, tap = _orig(im)
-    if label == "other" and band(im):
-        return "clear_reward", (240, 400)
-    return label, tap
-
-
-screen.safe_action = safe_action
+safe_action = screen.safe_action
 
 
 def watch(limit_s=1500):

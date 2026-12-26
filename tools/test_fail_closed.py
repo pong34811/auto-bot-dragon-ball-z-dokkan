@@ -270,6 +270,18 @@ class PrimeBattleFork(unittest.TestCase):
     def test_busy_board_keeps_old_fork_rule(self):
         self.check("fork1.png", "fork", (317, 397))
 
+    def test_notice_band_on_720_and_721_captures(self):
+        # 721-row captures used to be rejected by band(): story_auto.py looped on Clear Reward.
+        for h in (720, 721):
+            im = Image.new("RGB", (480, h), (90, 160, 90))
+            im.paste((10, 10, 10), (0, 324, 480, 446))
+            for y in (324, 445):
+                im.paste((240, 240, 40), (0, y, 480, y + 1))
+            self.assertEqual(screen.safe_action(im), ("clear_reward", (240, 400)), h)
+            self.assertEqual(auto.classify_image(im), ("close", (240, 400)), h)
+            im.paste((90, 160, 90), (0, 330, 480, 440))  # two lines, no dark band: not a notice
+            self.assertEqual(screen.safe_action(im), ("other", None), h)
+
     def test_result_on_721_capture_shifted_one_row(self):
         # Real result screen: result_ok diff is 26 at offset 0 (limit 25), 17 at +1.
         self.check("_bardock_run1_result.png", "result", (328, 677))
@@ -282,6 +294,17 @@ class PrimeBattleFork(unittest.TestCase):
              mock.patch.object(auto.time, "sleep", no_sleep):
             auto.main(steps=3, gap=0, idle_stop=1)
         return taps
+
+    def test_mission_popup_on_720_and_721_captures(self):
+        ok = Image.open(screen.TEMPLATES["mission_ok"][1]).convert("RGB")
+        done = Image.open(screen.TEMPLATES["mission_completed"][1]).convert("RGB")
+        for h, dy in ((720, 0), (721, 0), (721, 1)):
+            im = Image.new("RGB", (480, h))
+            im.paste(ok, (160, 575 + dy))
+            self.assertEqual(screen.safe_action(im), ("other", None))  # OK button alone is not enough
+            im.paste(done, (130, 168 + dy))
+            self.assertEqual(screen.safe_action(im), ("ok_popup", (240, 597)))
+            self.assertEqual(auto.classify_image(im), ("close", (240, 597)))
 
     def test_main_stops_when_fork_arrow_does_not_move(self):
         # The same arrow on screen after a tap means the tap did nothing: one tap, then stop.

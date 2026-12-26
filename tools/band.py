@@ -3,7 +3,7 @@ import sys
 XS=(8,100,380,472)
 def line(p): return (p[0]>200 and p[1]>200 and p[2]<120) or (p[1]>180 and p[2]>180 and p[0]<120)
 def band(im):
-    if im.size!=(480,720): return None
+    if im.size not in ((480,720),(480,721)): return None  # some captures have one extra bottom row
     rows=[y for y in range(100,620) if all(line(im.getpixel((x,y))) for x in XS)]
     if not rows: return None
     top=rows[0]; bot=rows[-1]

@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow git tags `vX.Y.Z`.
 
+## 0.8.0 - 2026-12-26
+
+Offline regression tests pass (`37 passed`). Live use on 2026-12-26: the scripts cleared story Area 28 and started Area 29 with no stall reported, and the Clear Reward notice was seen on a 480x721 capture and closed. The `Completed 1/1` popup itself was not captured after the fix.
+
+- Fixed the real story stall: the stage-mission popup (`Completed 1/1`, one `OK`) is now recognised in `screen.py`, also when a 480x721 capture shifts it down one row. The separate check in `story_loop.py` is gone, and a black screen no longer passes the popup title check.
+- Fixed the "Clear Reward" / Rank Up / Link Skill stall: `band.py` rejected 480x721 captures, so `story_auto.py` never saw the notice. `screen.safe_action()` now recognises these notices itself, so `auto.py`, `play_stage.py` and the farm scripts close them too.
+- Corrected the `God of Destruction Awakens` note: the screen is a normal two-arrow fork.
+- **`dokkan-teams` 0.2.0:** new type-counter rule. Before every stage, read the enemy type and use the team that beats it; slot 4 is the counter slot, and each stage's type goes into a log. Team 5 is now recorded as LR Goku + Team Bardock.
+- **`dokkan-stages` 0.5.0:** the play loop picks the team by type first. Added Bio-Broly Prime Battle notes, TROUBLESHOOTING #26-28 (Stage Clear Info prompt, `Completed 1/1` popup, card art screen) and the 2026-12-26 run records.
+
 ## 0.7.0 - 2026-12-26
 
 Offline regression tests pass (`35 passed`; checks that need saved screenshots are skipped where those files are absent). The code changes below have no separately recorded live confirmation yet.

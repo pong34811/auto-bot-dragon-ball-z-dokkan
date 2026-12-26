@@ -6,6 +6,10 @@ version: 0.1.0
 
 # Dokkan Account Character Box
 
+Later on 2026-12-26 two `SSR PHY Lv1` Bio-Broly cards dropped (Prime Battle stage 1), seen in the Character List sorted by `Acquired`; not awakened, details not read.
+
+Earlier check on 2026-12-26: searching `Broly` in Character List returned no matches in both `Can Add to Teams` and `Cannot Add to Teams`; searching `BioBroly` on Dokkan Awaken returned no eligible card. No Bio-Broly card details, copy count, SA level, or Hidden Potential value were available from that check. Evidence: `tools/ag_live_20261226_r2_biobroly_before.png` and `tools/ag_live_20261226_r2_awaken_search_bio.png`.
+
 Partial high-rarity catalog from the live box scan on 2026-12-16 (`121/530` total box slots, sorted by rarity): 23 individually documented LR/UR/SSR card identities. The 121 entries are not all catalogued; capture files include 28 complete card-detail sets and one partial set, while SR/R/N cards and remaining copies/box entries are not documented here. Several profiles record passive/active skill names without the full effect text. Treat both the roster and skill descriptions as incomplete until the full box is scanned and every card page is captured. Each documented identity has one file under `characters/`.
 
 ## Owned LRs (6)

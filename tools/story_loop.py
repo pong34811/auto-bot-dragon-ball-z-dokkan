@@ -2,35 +2,11 @@
 usage: py -3.13 story_loop.py TEAM STAGE_Y:DIFF_Y [STAGE_Y:DIFF_Y ...]
 """
 import sys, os, time, subprocess
-from PIL import Image, ImageChops, ImageStat
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import story_auto, screen, dk, play_stage, auto
 
-T_OK = Image.open(os.path.join(HERE, "tpl_mission_ok.png")).convert("RGB")
-T_DONE = Image.open(os.path.join(HERE, "tpl_mission_completed.png")).convert("RGB")
-
-
-def diff(im, box, t):
-    return sum(ImageStat.Stat(ImageChops.difference(im.crop(box), t)).mean) / 3
-
-
-def mission(im):
-    return diff(im, (160, 575, 320, 620), T_OK) < 25 and diff(im, (130, 168, 350, 192), T_DONE) < 35
-
-
-_prev = story_auto.safe_action
-
-
-def safe_action(im):
-    label, tap = _prev(im)
-    if label == "other" and mission(im.convert("RGB")):
-        return "ok_popup", (240, 597)
-    return label, tap
-
-
-story_auto.safe_action = safe_action
-screen.safe_action = safe_action
+safe_action = screen.safe_action
 
 
 def start(stage_y, diff_y, team):

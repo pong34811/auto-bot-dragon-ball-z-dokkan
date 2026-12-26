@@ -93,8 +93,8 @@ an LR SS Vegeta leader with Trunks, Cell, Chiaotzu, Krillin and Tien (matches Te
 | 1 (selected per seq 4090) | LR EXTREME INT SS Vegeta Lv58 ("Pure Saiyans" Ki +3, +70%) | LR AGL SS Trunks (Future) 28, UR TEQ Cell (1st Form) 120, UR PHY Chiaotzu 120, UR INT Krillin 120, UR TEQ Tien 120 | 350 / 11 | [team-1](../dokkan-teams/teams/team-1.md) |
 | 2 | LR PHY Goku Lv150 ("Saiyan Saga" Ki +4, +130%; or all Types Ki +3, +70%) | Chiaotzu 120, Krillin 120, Vegeta + Nappa AGL 120, Tien 120, Piccolo & Gohan (Kid) AGL 120 | 269 / 9 | [team-2](../dokkan-teams/teams/team-2.md) |
 | 3 | LR PHY Goku Lv150 (same leader skill) | Chiaotzu 120, Krillin 120, Piccolo & Gohan (Kid) 120, LR STR SSG Vegeta 150, Tien 120 | 288 / 10 | [team-3](../dokkan-teams/teams/team-3.md) |
-| 4 | empty | | | [team-4-empty](../dokkan-teams/teams/team-4-empty.md) |
-| 5 | empty | | | [team-5-empty](../dokkan-teams/teams/team-5-empty.md) |
+| 4 | counter slot, rebuilt per stage (read it live) | | | [team-4](../dokkan-teams/teams/team-4.md) |
+| 5 | LR PHY Goku Lv150 (capture 2026-12-26) | STR Bardock, PHY Shugesh, AGL Borgos, TEQ Tora, INT Fasha, all 120 | 219 / 7 | [team-5](../dokkan-teams/teams/team-5.md) |
 
 - **Team 1 warning:** only its leader is a Pure Saiyan, so the other 5 members get no leader
   buff. Use Team 2 or 3 for HARD / Z-HARD / SUPER and Dokkan Events.
@@ -103,8 +103,8 @@ an LR SS Vegeta leader with Trunks, Cell, Chiaotzu, Krillin and Tien (matches Te
   older LR PHY Goku lineup. Always read the prep-screen lineup before Start!, never trust a slot number alone.
 - The controller later reported switching the HOME team to Team 2 (seq 4127). Not screenshot-checked;
   `ag_home_end.png` shows LR Goku as leader, which fits Team 2 or 3.
-- Do not edit or fill team slots without the user's instruction (e.g. a "Low-Class Warrior" team
-  for Vanguard of the Space Pirate).
+- The user ordered a type-counter team for every stage (2026-12-26): build it in slot 4 only, following
+  the [type-counter rule](../dokkan-teams/SKILL.md). Do not edit the other slots.
 
 | Stage | Team used | Result | Lesson |
 |---|---|---|---|
@@ -118,7 +118,7 @@ an LR SS Vegeta leader with Trunks, Cell, Chiaotzu, Krillin and Tien (matches Te
 How to pick a team:
 1. Default to an **LR PHY Goku Lv150 leader team** (Team 2 or 3 now). It has won every stage it was used on.
 2. Do not lead with a card that was just awakened (low level). Train it with Turtle School items first.
-3. Check the boss type and pick the type that beats it when a stage is lost once.
+3. Check the enemy type before every stage and use the team that beats it ([type-counter rule](../dokkan-teams/SKILL.md)).
 4. Check Category restrictions on the stage card before Start! (e.g. Vanguard needs "Low-Class Warrior").
 5. Pick a supporter with a strong leader skill, not only the first row (scripts take the first row).
 6. Two losses on the same phase: stop and report the screen, do not keep retrying.
@@ -266,10 +266,31 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) (WSA freeze, game crash, unknown sc
   `Fighting Runs in the family` and Area 24 are still pending.
 - Prime Battle PHY: all 3 events cleared (Bringer of Destruction and Nightmares,
   All-Out Earthling Warrior, The Immortal Bio-Warrior).
-- Stuck: `God of Destruction Awakens` (Battle of Gods saga, 0/2) - the prep `START!` does not
-  begin the battle and the `More tiles` board ignores all input. Reproduced after
-  force-stop/relaunch, resume, abandon/re-enter and NORMAL/Z-HARD. Workaround: abandon and play
-  another stage/saga (Galactic Crisis) or stop and ask the lead; do not keep tapping. See
-  TROUBLESHOOTING.md #25 and SKILL.md "Known stuck screens".
+- `God of Destruction Awakens` (Battle of Gods saga, NORMAL) was reported as stuck, but the screen is a normal
+  two-arrow fork (lead check 2026-12-26). Tap an arrow; see TROUBLESHOOTING.md #25.
 - Nothing spent: 0 Dragon Stones, no EX medals, no summons/purchases, no Boost or helper items,
   no card feeds.
+
+### Live run (2026-12-26, verified screenshots)
+- The starting board was `God of Destruction Awakens` (NORMAL), `2 More tiles`, HP `473,368 (100%)` (`tools/ag_live_20261226_start.png`). One tap on the lower-right blue arrow at `(314,396)` moved the character; the stage list then showed stage 1 `God of Destruction Awakens` at `1/2` (`tools/ag_live_20261226_fork_cleared.png`). The arrow worked.
+- Login Bonus showed Total Logins 20 / Consecutive Day 8. Claimed 13 Gift Box items (+5 Dragon Stones). Daily missions were completed and claimed at 4/4 (+3 DS). Turtle School Z-HARD cleared with Team 3; Vanguard of the Space Pirate HARD cleared 3/3 with Team 5.
+- Story Area 23 stage 8 `Fighting Runs in the Family` was already `3/3`; it was not replayed. Area 24 `Ambitious Androids`, Area 25 `Signs of Invasion`, and Area 26 `Demonic Technology` were each cleared 8/8 on SUPER with Team 2 and Boost OFF: Area 24 `A Bad Feeling About This`, `One Big Chance`, `Promises`, `Tenacious Scientist`, `Mysterious #17`, `#17 x 2`, `The Ultimate Android`, `Androids #17 and #18`; Area 25 `Alien Warrior Encounter 6`, `Alien Warrior Encounter 7`, `Abo-Kado Fusion!`, `Fierce Battle against Abo and Kado`, `The Brother of Frieza`, `A New Sworn Enemy`, `A New Sworn Enemy...?!`, `A Bizarre Reunion`; Area 26 `A Heart Lost`, `A Staff Officer's Battle`, `Bio-Soldier`, `A Loyal Android`, `Dr. Gero's Smirk`, `Demonic Scientist`, `An Ace in the Hole`, `Reclaiming Identity`.
+- In the first Area 24 run, `story_auto.py` did not close the visible reward/mission overlay after more than 3 minutes; it was stopped, and the on-screen OK was handled manually (`tools/ag_live_20261226_area24_1_story_auto_stop.png`). Cause (lead check 2026-12-26, seven saved captures): this is the stage-mission popup `Completed 1/1` with one `OK`, not the Clear Reward band. On 480x721 captures it sits one row lower, so the old check in `story_loop.py` missed it, and `story_auto.py` / `play_stage.py` had no check at all. `screen.safe_action()` now returns `ok_popup` at `(240,597)`; offline tests pass, live run still to confirm. On later stages, `play_stage.py` also stopped on a separate `Check the Stage Clear Info!` prompt. The trigger of that second prompt is not confirmed.
+- Prime Battle Extreme was checked after 13:30 (`tools/ag_live_20261226_extreme_list.png`, `..._more.png`). Summit of the Universe stage 4 `Extreme Stage` was not retried because its existing record says it had already lost twice. Bringer of Destruction and Nightmares stage 4 `Extreme Stage` remained `0/1` after three runs had each consumed 25 STA; no result screen was captured, but STA was spent and the counter did not move, so none of the three was a clear. Looming Menace stage 4 `Extreme Stage` was entered once with Team 5 (SUPER, 25 STA), then the automation stopped on `Check the Stage Clear Info!`; no result screen or post-run stage counter was captured. No further Prime Battle attempt was made.
+- Fasha Link Skills observed during Vanguard: Saiyan Warrior Race `6→7`, Saiyan Pride `5→6`, The Saiyan Lineage `6→7`, Battlefield Diva `4→5`, Prepared for Battle `7→8`, Shattering the Limit `4→5`. No Hidden Potential percentage changed; no card feed was done.
+- **Readable baseline** (`tools/ag_live_20261226_fork_cleared.png`, after the fork clear): Rank `196`, Power Level `108,298`, Dragon Stones `703`, Zeni `93,777,484`, STA `841/112`. **Final Home** (`tools/ag_live_20261226_home.png`): Rank `208`, Power Level `118,298`, Dragon Stones `792`, Zeni `96,452,530`, STA `876/119`. No Dragon Stones were spent. Stopped above 200 STA because the Prime Battle flow reached an unrecognized prompt with no confirmed stage result.
+
+### Round-two check (2026-12-26; incomplete, live evidence only)
+- The current Home screenshot (`tools/ag_live_20261226_r2_start.png`) read Rank `208`, Power Level `118,298`, Dragon Stones `817`, Zeni `96,452,530`, STA `876/119` (lead re-read; the first note had swapped the two numbers). Stones rose 25 since the 14:00 Home capture; the source was not recorded.
+- Team List showed Team `5` selected (`tools/ag_live_20261226_r2_team_tabs.png`); its existing six-card lineup was not edited.
+- Character List search `Broly` showed no results in either `Can Add to Teams` or `Cannot Add to Teams` (`tools/ag_live_20261226_r2_biobroly_before.png`). Dokkan Awaken search `BioBroly` also showed no eligible card (`tools/ag_live_20261226_r2_awaken_search_bio.png`). No Bio-Broly form's level, SA or Hidden Potential could be read.
+- `The Immortal Bio-Warrior` stage list showed stages 4 `Extreme Stage`, 3 `Terrifying Biotechnology`, and 2 `Heart-Deprived Bio-Warrior` as `1/1` cleared (`tools/ag_live_20261226_r2_bio_event.png`). Stage 3 selection showed SUPER, 25 STA, Boost OFF, and a featured medal icon; the owned medal count and LR awakening requirement were not visible there.
+- The run then stopped at the full-screen LR PHY Goku card art viewer, not a loading screen (lead check 2026-12-26: the team list with Goku was open one minute earlier, and the real loading screen is Goku on the cloud with `Now Loading...`). No battle was started and no STA was spent. See TROUBLESHOOTING #28.
+- The story-popup live test, Bio-Broly farming, Looming Menace stage 4 retry and additional story runs were not reached in this round. No card, medal, level, SA or Hidden Potential change was observed.
+
+### Round three (2026-12-26, 14:50-17:04; read by the lead from the captures)
+- One tap in the middle closed the card art screen from round two.
+- `Looming Menace` stage 4 `Extreme Stage` cleared `1/1` with Team 3 after one failed try with Team 5 (`tools/ag_live_20261226_r3_looming_result.png`).
+- Story on SUPER with Team 2, Boost OFF: Area 28 `The Hunter and the Hunted` is `CLEARED!`, Area 29 `United Front!` stage 1 reads `3/3`, and stage 2 `Clash with Doure 2` was won. Area 27 `Taxing Endeavor` stages 1-3 are controller-reported. Next: Area 29 stage 3 `Pride of Cooler's Armored Squad`, then Area 30 `Clash with the Saiyans`.
+- Bio-Broly: three runs of stage 1 gave two `SSR PHY Lv1` cards. Stage 3 with Team 5 gave 5 marks in the first run (`10` to `15`); after five runs the medal list showed `x44`. See [the stage notes](stages/bio-broly-prime-battle.md).
+- Last full reading before Area 29 stage 2: Rank `211`, Power Level `124,498`, Dragon Stones `858`, Zeni `98,347,801`, STA `766/120`. Rank then rose to `212`. No Dragon Stones were spent. The user stopped the session at 17:04.

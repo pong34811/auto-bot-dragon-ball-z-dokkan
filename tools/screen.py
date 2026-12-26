@@ -6,6 +6,8 @@ never blind-tap Dragon Stone Continue, Summon, Shop, or Attempt Again.
 from pathlib import Path
 from PIL import Image, ImageChops, ImageStat
 
+from band import band
+
 HERE = Path(__file__).resolve().parent
 
 # The game viewport is 480x720; a few direct captures include one extra bottom
@@ -29,6 +31,8 @@ TEMPLATES = {
     "ko": ((130, 325, 350, 405), HERE / "tpl_ko.png", 25.0),
     "cutscene_skip": ((400, 6, 472, 38), HERE / "tpl_cutscene_skip.png", 25.0),
     "battle_results": ((55, 22, 230, 46), HERE / "tpl_battle_results.png", 25.0),
+    "mission_ok": ((160, 575, 320, 620), HERE / "tpl_mission_ok.png", 25.0),
+    "mission_completed": ((130, 168, 350, 192), HERE / "tpl_mission_completed.png", 15.0),
     "give_up": ((60, 250, 420, 385), HERE / "tpl_give_up.png", 20.0),
 }
 
@@ -117,6 +121,8 @@ def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
     if match_template(im, "friend_req"):
         y = two_button_dialog(im) or 463
         return "friend_request", (150, y)
+    if match_template(im, "mission_ok") and match_template(im, "mission_completed"):
+        return "ok_popup", (240, 597)  # stage mission reward popup, single OK
     y = two_button_dialog(im)
     if y is not None:
         return "dialog_cancel_ok", (150, y)
@@ -134,6 +140,8 @@ def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
         if match_template(im, "phase"):
             return "battle", None
         return "stage", None
+    if band(im):  # Rank Up / Link Skill / Clear Reward notice: centre tap closes it
+        return "clear_reward", (240, 400)
     return "other", None
 
 

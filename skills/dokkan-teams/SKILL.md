@@ -1,7 +1,7 @@
 ---
 name: dokkan-teams
 description: Dokkan team-building system, stage-winning rules, and per-team reference.
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Dokkan Team-Building System & Account Teams
@@ -26,7 +26,39 @@ version: 0.1.0
 6. **Card Readiness**
    - A newly awakened LR/UR resets to **Lv 1** with weak stats. Train with Turtle School items before deploying on hard stages.
 
-## Account Teams (controller-reported 2026-12-16)
+## Type-counter rule (every stage, user order 2026-12-26)
+
+Before `Start!`, pick the team that beats the enemy type. A clear with the wrong team is still a clear, but write the enemy type down so the next run is right.
+
+**1. Find the enemy type.** Look it up in the stage type log below, else in `Stage Details` on the prep screen, else read the coloured type icon beside the enemy portrait at the top of the first battle capture. The last boss decides when types are mixed.
+
+**2. Choose the lineup.** LR PHY Goku stays leader (his "all Types +70%" covers everyone).
+
+| Enemy | Attackers to bring | Leave out (weak to it) | Fillers |
+|---|---|---|---|
+| STR | AGL: Piccolo & Gohan, Vegeta + Nappa, SS2 Vegeta, Borgos | PHY: Chiaotzu, Shugesh | Krillin, Tien |
+| PHY | STR: SSG Vegeta LR, Bardock | INT: Krillin, Fasha, Frieza | Piccolo & Gohan, Tien |
+| INT | PHY: Chiaotzu, Shugesh (Goku already leads) | TEQ: Tien, Tora, Cell | SSG Vegeta LR, Piccolo & Gohan |
+| TEQ | INT: Krillin, Fasha, Frieza | AGL: Piccolo & Gohan, Borgos, Vegeta + Nappa | SSG Vegeta LR, Chiaotzu |
+| AGL | TEQ: Tien, Tora, Cell | STR: SSG Vegeta LR, Bardock | Krillin, Chiaotzu |
+| Mixed / unknown | Team 3 (hard) or Team 2 (story) | - | - |
+
+- Bring at least two attackers of the winning type and keep Lv 120+ cards only. Newer LRs (Bardock STR, Tien INT, Team Bardock INT, Cell TEQ, Wheelo AGL, Trunks AGL) may replace a UR of the same type when the live level is 120 or more.
+- The same character cannot be in one team twice. If the game refuses a pick, take the next one in the row.
+- Put the two strongest counters in slots 1-2 or 3-4 so they attack together (rotation notes: [BATTLE_IMPROVEMENTS](../dokkan-stages/BATTLE_IMPROVEMENTS.md)).
+- Category limits come first: Vanguard needs Team 5, some Prime Battle stage 4s only accept that event's characters.
+- **Friend:** pick a leader skill that covers the team, `All Types` or `Saiyan Saga`, not blindly the first row.
+- **Medal or card farming:** open `Effect` on the prep screen. It names the bonus category; each 100% is one guaranteed extra drop. Once the stage is an easy win, bonus characters come before type.
+- **Where to build:** slot 4 only. Teams 1, 2, 3 and 5 stay as they are. Take a capture of slot 4 before and after each change.
+
+### Stage type log
+
+| Stage | Enemy type (last boss) | Team used | Result | Evidence |
+|---|---|---|---|---|
+
+Add one row per stage, from a capture only.
+
+## Account Teams (Team 5 verified 2026-12-26, others controller-reported 2026-12-16)
 
 Lineups came from antigravity's live scan. No current Team List screenshot is archived, so they are not independently screenshot-verified. After the later Story run, antigravity reported selecting Team 2; the HOME image confirms LR PHY Goku as leader but does not distinguish Team 2 from Team 3.
 
@@ -35,5 +67,5 @@ Lineups came from antigravity's live scan. No current Team List screenshot is ar
 | Team 1 | Configured | `LR INT SS Vegeta` Lv58 | 350 | 11 | **Leader mismatch:** 5/6 units get 0% buff | [team-1](teams/team-1.md) |
 | Team 2 | Selected (controller-reported) | `LR PHY Goku` Lv150 | 269 | 9 | Full `"Saiyan Saga"` 130% team | [team-2](teams/team-2.md) |
 | Team 3 | Ready | `LR PHY Goku` Lv150 | 288 | 10 | Strongest hybrid team (`LR STR SSG Vegeta` Lv150) | [team-3](teams/team-3.md) |
-| Team 4 | Empty | — | — | — | Available for Category/event teams | [team-4-empty](teams/team-4-empty.md) |
-| Team 5 | Empty | — | — | — | Available | [team-5-empty](teams/team-5-empty.md) |
+| Team 4 | Counter slot | `LR PHY Goku` | — | — | Rebuilt per stage; read it live first | [team-4](teams/team-4.md) |
+| Team 5 | Ready | `LR PHY Goku` Lv150 | 219 | 7 | Goku + Team Bardock (Vanguard) | [team-5](teams/team-5.md) |
