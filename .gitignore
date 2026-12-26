@@ -13,6 +13,10 @@ tools/shots/
 tools/**/*.png
 !tools/**/tpl_*.png
 tools/**/*.log
+# captures saved in the repo root, local backups and Obsidian settings
+/*.png
+_backup/
+.obsidian/
 # card box captures show account data
 tools/box_cards/
 __pycache__/

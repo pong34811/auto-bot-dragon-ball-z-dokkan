@@ -2,7 +2,7 @@
 
 Auto-play helper for Dragon Ball Z Dokkan Battle running on WSA-Next (Android 15 for Windows), driven through adb.
 
-Current version: **v0.6.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
+Current version: **v0.7.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Setup
 1. Turn on adb (localhost only): `"C:\Program Files\WSA-Next\WSA-Next.exe" developer-mode on`
@@ -38,7 +38,7 @@ Current version: **v0.6.0** (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Skills (`skills/`)
 
-All 11 skills in this repo with their current versions (repo release **v0.6.0**). Start with `dokkan-stages`, then open the matching record for the stage you want to play.
+All 13 skills in this repo with their current versions (repo release **v0.7.0**). Start with `dokkan-stages`, then open the matching record for the stage you want to play.
 
 ### Core / environment
 | Skill | Version | What it covers |
@@ -49,8 +49,10 @@ All 11 skills in this repo with their current versions (repo release **v0.6.0**)
 ### Stages and progression
 | Skill | Version | What it covers |
 |---|---:|---|
-| [`dokkan-stages`](skills/dokkan-stages/SKILL.md) | 0.3.0 | Stage index and shared rules. Also has [GAME_KNOWLEDGE](skills/dokkan-stages/GAME_KNOWLEDGE.md), [TROUBLESHOOTING](skills/dokkan-stages/TROUBLESHOOTING.md), [BATTLE_IMPROVEMENTS](skills/dokkan-stages/BATTLE_IMPROVEMENTS.md), the [2026-12-19 daily session summary](skills/dokkan-stages/DAILY_SESSION_2026-12-19.md), and one record per event under `stages/`. |
-| [`dokkan-team-bardock`](skills/dokkan-team-bardock/SKILL.md) | 0.3.0 | Growth event "Battle-Smart Brawlers! Team Bardock": clear stages 1-6, farm medals/orbs, Dokkan Awaken, Hidden Potential 100%. Draft; live test pending. |
+| [`dokkan-stages`](skills/dokkan-stages/SKILL.md) | 0.4.0 | Stage index, main play loop and shared rules. Also has [GAME_KNOWLEDGE](skills/dokkan-stages/GAME_KNOWLEDGE.md), [TROUBLESHOOTING](skills/dokkan-stages/TROUBLESHOOTING.md), [BATTLE_IMPROVEMENTS](skills/dokkan-stages/BATTLE_IMPROVEMENTS.md), the [2026-12-19 daily session summary](skills/dokkan-stages/DAILY_SESSION_2026-12-19.md), and one record per event under `stages/`. |
+| [`dokkan-team-bardock`](skills/dokkan-team-bardock/SKILL.md) | 0.6.0 | Growth event "Battle-Smart Brawlers! Team Bardock": clear stages 1-6, farm medals/orbs, Dokkan Awaken, Hidden Potential 100%. Completed live on 2026-12-20. |
+| [`dokkan-protector-of-future-peace-z-hard`](skills/dokkan-protector-of-future-peace-z-hard/SKILL.md) | - | Prime Battle (Trunks): board and fork checks, and when to stop farming copies. |
+| [`dokkan-transcended-warrior-super`](skills/dokkan-transcended-warrior-super/SKILL.md) | - | Prime Battle (Goku): resume the event and verify Extreme Stage on SUPER. |
 | [`dokkan-beginner-quests`](skills/dokkan-beginner-quests/SKILL.md) | 0.3.0 | Beginner/GOAL-board missions done safely under supervision. |
 
 ### Characters and teams

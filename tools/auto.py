@@ -125,6 +125,45 @@ def fork_arrow(im):
     return (sum(q[0] for q in best) / len(best), sum(q[1] for q in best) / len(best))
 
 
+def fork_n_more_tiles(im):
+    """Prime Battle fork: exactly two big blue arrow clusters -> (x, y) of the LEFT one.
+
+    Lead rule (2026-12-21): on a Prime Battle fork take the left arrow. Blue map
+    tiles also make small clusters (10-40 px), so only clusters of >= 80 sampled
+    pixels count as arrows. Anything other than exactly two arrows returns None,
+    and classify_image falls back to the older fork_arrow (other boards unchanged).
+    """
+    W, H = im.size
+    # Look for blue-ish arrow pixels in the upper-to-middle part of the screen
+    # (the 'N More tiles' dialog). Expanded ranges to capture arrows that may
+    # have slight hue variation; still constrained enough to exclude non-arrow blue.
+    pts = []
+    # Increased upper bound to 450 to capture arrows that extend lower on some screens
+    for y in range(90, min(450, H), 2):
+        for x in range(0, W, 2):
+            r, g, b = im.getpixel((x, y))
+            if r < 20 and 100 < g < 180 and 150 < b < 230:
+                pts.append((x, y))
+    if len(pts) < 20:
+        return None
+    # Cluster the blue pixels
+    clusters = []
+    for p in sorted(pts):
+        added = False
+        for c in clusters:
+            if abs(c[-1][0] - p[0]) < 60 and abs(c[-1][1] - p[1]) < 60:
+                c.append(p)
+                added = True
+                break
+        if not added:
+            clusters.append([p])
+    arrows = [c for c in clusters if len(c) >= 80]
+    if len(arrows) != 2:
+        return None
+    best = min(arrows, key=lambda c: sum(q[0] for q in c) / len(c))
+    return (sum(q[0] for q in best) / len(best), sum(q[1] for q in best) / len(best))
+
+
 def classify_image(im):
     """Screen state for a 480x720 RGB screenshot: (label, arg)."""
     if age_restriction(im):
@@ -145,6 +184,10 @@ def classify_image(im):
         r, g, b = im.getpixel((110, 595))
         if r > 230 and 120 < g < 200 and b < 60:
             return "stage", None
+        # Check for "N More tiles" fork screen (Prime Battle fork with two blue arrows)
+        a = fork_n_more_tiles(im)
+        if a:
+            return "n_more_tiles_fork", a
         a = fork_arrow(im)
         if a:
             return "fork", a
@@ -161,6 +204,7 @@ def main(steps=40, gap=3.0, idle_stop=4):
     global LAST
     LAST = None
     idle = 0
+    last_fork = None
     dialog_streak = 0  # dialog สองปุ่มซ้ำติดกัน = หยุด ไม่แตะ (กัน Continue?↔Give Up? สลับจนกดขวาเสีย Stone)
     for i in range(steps):
         s, arg = classify()
@@ -186,7 +230,11 @@ def main(steps=40, gap=3.0, idle_stop=4):
         dialog_streak = 0
         if s == "close" and arg:
             dk.tap(*arg); idle = 0
-        elif s == "fork":
+        elif s in ("fork", "n_more_tiles_fork"):
+            # Same arrow still there after a tap = the tap did nothing: stop, don't loop.
+            if last_fork and abs(last_fork[0] - arg[0]) + abs(last_fork[1] - arg[1]) < 10:
+                print(i, "stop: fork arrow did not move after tap, no tap", flush=True)
+                break
             dk.tap(*arg); idle = 0
         elif s == "battle":
             dk.tap(240, 345); idle = 0  # tap a ki sphere: current character attacks
@@ -197,6 +245,7 @@ def main(steps=40, gap=3.0, idle_stop=4):
             if idle >= idle_stop:
                 print(i, "stop: unknown screen, no tap", flush=True)
                 break
+        last_fork = arg if s in ("fork", "n_more_tiles_fork") else None
         print(i, s, flush=True)
         time.sleep(gap)
     dk.shot()

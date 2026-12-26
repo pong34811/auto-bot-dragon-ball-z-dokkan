@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Versions follow git tags `vX.Y.Z`.
 
+## 0.7.0 - 2026-12-26
+
+Offline regression tests pass (`35 passed`; checks that need saved screenshots are skipped where those files are absent). The code changes below have no separately recorded live confirmation yet.
+
+- **Prime Battle forks (`tools/auto.py`):** `fork_n_more_tiles()` recognises the "N More tiles" board with exactly two blue arrows and takes the left one. `main()` now stops when the same arrow is still there after a tap instead of tapping in a loop.
+- **Screenshot size guard (`tools/screen.py`):** only 480x720 and 480x721 captures are classified, so a full-window or cropped image can never produce a misplaced tap. Templates also match 721-row captures that are shifted down by one row.
+- **`dokkan-stages` 0.4.0:** added the main play loop, script table, relaunch steps and known stuck screens. TROUBLESHOOTING gained entries 20-25 plus the `PlaceholderActivity`, Clear Reward stall and Data Download notes. GAME_KNOWLEDGE gained Hidden Potential and Prime Battle rotation notes, and run records through 2026-12-25.
+- **`dokkan-team-bardock` 0.6.0:** updated from the finished live run (all 5 members at 100%, Trial cleared).
+- Added the `dokkan-protector-of-future-peace-z-hard` and `dokkan-transcended-warrior-super` Prime Battle playbooks.
+- `AGENTS.md`: agents ask the lead only, and the display rule now covers single-monitor setups.
+- `.gitignore`: root-level captures, `_backup/` and `.obsidian/` are excluded.
+
+Known open issues:
+- `story_auto.py` still stalls on the "Clear Reward" band (tap 240,400).
+- `God of Destruction Awakens` (Battle of Gods) did not start from the prep screen on 2026-12-25; cause not confirmed.
+
 ## 0.6.0 - 2026-12-20
 
 Offline regression tests pass (`30 passed`). Not live-tested yet.

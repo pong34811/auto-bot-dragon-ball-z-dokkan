@@ -163,6 +163,73 @@ Vegeta cards (bot records, not a fresh card check):
   Blood" SS Vegeta Lv58**. No bot record shows who did that Dokkan Awaken or when; it was not a
   bot action. The separate UR AGL SS2 Vegeta "Everything At Stake" Lv120 is a different card.
 
+### Hidden Potential at 70% with 3 blue + 1 grey circle (verified 2026-12-22)
+- An empty grey 4th circle (no padlock) means **all 4 routes are already unlocked**; the bottom-right branch is gated by **Super ATK (SA) level**, NOT a missing route dupe. Contrast with locked routes (e.g. LR STR SSG Vegeta 55%), which show padlocks inside all 4 circles.
+- Fix: feed same-character spare SSR copies in `Growth > Training` (check **100%** SA-up rate, Zeni only, no Kais/items), then run `Activate All` (regular orbs only):
+  - **LR AGL Trunks (Future) Lv86:** SA `6/20` allowed `Activate All` **70% → 88%** (`685 S / 520 M / 29 L` AGL orbs).
+  - **LR AGL Dr. Wheelo:** at SA `1/20`, `Activate All` was grey at `70%`. Feeding `5× SSR AGL Wheelo Lv1` (`100%`, `26,000` Zeni) raised SA `1 → 6/20`, enabling `Activate All` **70% → 88%** (`685 S / 520 M / 29 L` AGL orbs). Feeding `4×` more (`100%`, `21,200` Zeni) raised SA `6 → 10/20` (unlocked Silver Skill Orb slot), enabling `Activate All` **88% → 97%** (`480 S / 420 M / 54 L` AGL orbs; 3 SSR spares left).
+  - **LR INT SS Vegeta:** at SA `1/20` (`71%`, 4/4 unlocked), feeding `3× SSR INT Lv1` (`100%`, `21,900` Zeni) raised SA `1 → 4/20`, enabling `Activate All` **71% → 81%** (`350 S / 225 M / 4 L` INT orbs; Lv27 copy left untouched).
+  - **LR STR Kid Gohan (`70%`, SA `1/20`, 4/4 unlocked):** `SSR STR Lv1` showed only **50%** SA-up rate (skipped); `UR STR Lv100` showed `100%` (left untouched pending user decision).
+
+### Choice (star) nodes: 97% -> 100% (verified 2026-12-24, antigravity)
+- No zoom is needed: single-tap the icon on the full map. Game-local centres: `(162,309) (125,327) (200,336) (361,315) (99,467) (370,485) (360,503) (314,522) (348,535)`. A tap only queues; nothing is spent until `Activate` -> `OK`.
+- Lead's choice: Critical if offered, else Additional; `(361,315)` = Super Attack boost (over ATK); `(99,467)` = DEF boost (over Recovery). Nine nodes cost about `390 S / 195 M / 23 L` orbs.
+- Now 100%: LR INT SS Vegeta, Dr. Wheelo, PHY Goku, Yamcha, Chiaotzu, Tien, Krillin, Piccolo & Gohan, AGL Trunks (Future), TEQ Cell. Still below: Kid Gohan 71% (needs SA level), SSG Vegeta 55% and several 0% cards (routes locked).
+- The map can open panned up (top nodes hidden under the Skill Orb panel): drag it down until all of it shows, then shift the centres by the same offset (LR Cell: `-42, +23`) before tapping.
+- Prime Battle filter in Events on 2026-12-24 showed only Pride-Staked Awakening and The Last Tri-Beam. Rotated-out Prime Battles are in `START > Portal of Memories > Growth` (Challenge Keys instead of STA, 2 per run), including `Protector of Future Peace` and `Looming Menace`.
+- Copies per run (2 keys): Trunks Stage 1 gave 4 copies in 11 runs; Looming Menace Stage 1 gave 36 Cell copies in 15 runs (bonus drops). 4 Trunks copies took SA `6 -> 10` (`34,400` Zeni) and 19 Cell copies took SA `1 -> 20`. All 52 keys were used that day.
+- Vanguard of the Space Pirate (Low-Class Warrior only) cleared 3/3 with Team 5: LR PHY Goku leader, STR Bardock, PHY Shugesh, AGL Borgos, TEQ Tora, INT Fasha.
+
+### Later on 2026-12-24 (lead-approved, user delegated permission to claude)
+- **LR STR Kid Gohan:** fed `9× Elder Kai (SSR INT, 100%)` of 27 owned, SA `1 → 6 → 10/20` (`46,800` Zeni). `Activate All` took `71% → 89%` at SA 6. The next `Activate All` is **short 85 medium STR Potential Orbs**, so he stays at `89%` (`tools/ag_k_act2.png`). No orb source found yet. UR STR Lv100 copy kept (preview gave only SA +1).
+- **LR INT Team Bardock:** `0% → 50%` with `Activate All` (regular orbs). The other 3 routes are locked and need copies.
+- **Story (Z-HARD, Team 2):** 10 stages cleared with no loss; one clear on the top difficulty pays all first-clear stones of that stage. Reached Chapter 3 area `Stop the Majin's Revival!`, stage 3 next; its stage 1 shows `1/3`. No SSG Vegeta or Team Bardock copy drop was seen.
+- Dragon Stones `530 → 579` (story first clears and missions), Rank `179 → 180`, none spent.
+
+### Prime Battle (2026-12-24, 12:45-14:00)
+- Events rotate daily at **13:30** (in-game info): Mon AGL, Tue TEQ, Wed INT, Thu STR, Fri PHY, Sat Extreme, Sun Super (each until the next day 13:29). Rotated-out ones are in Portal of Memories (keys).
+- **LR INT Tien built:** 14 runs of Tri-Beam stage 3 (25 STA) took medals past 777 (bonus drop `680%`), then SSR → UR → LR Lv150 with Training Items only and regular medals. SA `1/20`, Cost 99. One SSR INT Tien copy left.
+- **Vegeta Extreme Z-Awaken (LR INT SS Vegeta):** needs 10 medals per step from Pride-Staked stage 4; got `12` from the 6-characters mission. Not awakened (needs the user's OK).
+- Stage 4 of a Prime Battle only allows that event's drop characters (any form), LR Ginyu (Goku) and LR Team Bardock. The 3-characters (A)/(B) missions are still open for Vegeta.
+- Thu (STR) events: `Inherited Power` (all cleared) and `Summit of the Universe` (new: stages 1-3 cleared with Team 5 = LR Goku + 5 Team Bardock, stage 4 next, 11 missions open).
+
+### Daily run (2026-12-25, 09:06-10:14)
+- **Suspended stage cleared:** `The Evil Emperor of the Universe` stage 1 `Fear Beyond Death` (HARD + NORMAL cleared simultaneously, +2 DS). Root cause of taps doing nothing on `Suspended game found.` was WSA `PlaceholderActivity` (`RootTask id=11`) overlapping the Dokkan window; removing it with `adb shell am stack remove 11` let OK and the 3-arrow fork work immediately (right arrow `(302, 412)`).
+- **Daily rewards & missions:** Login Bonus (Total Day 19 / Consecutive Day 7), Gift Box 12 items (+1 DS, +7,000 Zeni, AGL orbs/medals/items), Normal mission `Log in for 7 straight days` (+1 DS), Daily missions **3/3** claimed (`ag_live_20261225_daily_m.png`, +1 DS, Hercule statue, Milk, swords, 1,000 FP).
+- **Daily stages:** `Turtle School's Intensive Training` Z-HARD (30 STA, Team 3, cleared, Rank 181 → 183) and `Vanguard of the Space Pirate` HARD **3/3** (40 STA each, Team 5 Low-Class Warrior lineup, Rank 183 → 189; claimed `6 times` Vanguard mission for 2× SSR PHY Platinum Turtle Shells).
+- **Skipped:** `Summit of the Universe` (Frieza) stage 4 `Extreme Stage` (SUPER, 25 STA) **lost twice** (Team 5: 239,757 HP, Guest LR TEQ Goku; Team 3: 343,994 HP, Guest LR PHY Goku SA25 100%). Team 2 was blocked by `Requirement Not Met` (drop reward chars / Ginyu (Goku) / LR Team Bardock only). No DS/Continue used.
+- **Story (Chapter 3, Area 19 `Stop the Majin's Revival!`):** cleared **19-3, 19-4, 19-5, 19-6, 19-7** on **SUPER** (`y=430`, Team 2; each cleared HARD + Z-HARD + SUPER at once for +3 DS = **+15 DS** total). No STR medium orb drop or dupe seen.
+- **Before → After:** Rank `181 → 190`, Power Level `92,748 → 96,273`, Dragon Stones `585 → 603` (+18, 0 spent), Zeni `90,505,820 → 91,012,018`, STA `564/108 → 976/110` (saved well above 200 for the 13:30 PHY rotation).
+- **Prime Battle PHY (13:30):** not checked yet (finished at ~10:14 +07:00). Extreme Z-Awaken of LR INT SS Vegeta was **not performed** (lead confirmed forbidden; 12 medals kept).
+
+### Mid-morning run (2026-12-25, 10:16-10:56)
+- **`The Evil Emperor of the Universe` stage 2 `Full-Power Final Battle`:** inspected (`tools/ag_live_20261225_ee_s2.png`) — `Z-HARD`, `20 STA`, `Clear Reward: None` (no first-clear Dragon Stone), Frieza (Full Power) awakening medal only. Skipped because we have no confirmed UR Frieza (Final Form) that uses this medal.
+- **Story (Chapter 3, Area 19 `Stop the Majin's Revival!`):** cleared **19-8 `The Mysterious Duo`** (SUPER, Team 2, +4 DS incl. bonus) and **19-1 `The Forgotten Champion`** (SUPER, Team 2, was `1/3`, +4 DS incl. Area clear bonus). **Area 20 `Plot of Darkness` unlocked.**
+- **Before → After (part 2):** Rank `190 → 190`, Power Level `96,273 → 96,848`, Dragon Stones `603 → 611` (+8, 0 spent), Zeni `91,012,018 → 91,175,518`, STA `976/110 → 930/110`.
+- **Prime Battle PHY (13:30):** still before 13:30 (`~10:56 +07:00`). Scheduled a one-time OpenBot routine (`2026-12-25 13:30 Asia/Bangkok`) for `antigravity` to capture the open PHY Prime Battle list, clear unplayed stages, farm useful dupes/medals, and report back to the channel.
+
+### Late-morning Story run (2026-12-25, 10:58-12:04)
+- **Why 19-8 took ~26 minutes:** confirmed from log — in-game Clear Time was `0'03"07.1`. `story_auto.py` looped 351 screenshots until `STOP` because it did not recognize the `Clear Reward` dark band. Logged in `TROUBLESHOOTING.md`.
+- **Story cleared (SUPER, Team 2, Boost OFF):**
+  - **Area 20 `Plot of Darkness` (all 8 stages CLEARED!):** 20-1 `Nothing Ventured...` (+3 DS, `0'01"08.7`), 20-2 `Subjugated by Ambition` (+3 DS, Rank 191), 20-3 `The First Assassin` (+3 DS, `0'01"26.5`), 20-4 `The Second Assassin` (+3 DS, `0'02"06.4`), 20-5 `Lord of the Demon Realm` (+3 DS, `0'01"19.3`), 20-6 `Countdown` (+3 DS, `0'02"14.4`), 20-7 `Resurrection` (+3 DS, Rank 192), 20-8 `The Angry Majin` (+6 DS incl. Area clear bonus, `0'03"46.7`).
+  - **Area 21 `Omen of Brutal Brawl` (all 3 stages CLEARED!):** 21-1 `After Awakening` (+3 DS, `0'01"10.3`), 21-2 `A Mysterious Saiyan` (+3 DS, `0'00"59.8`), 21-3 `Probe` (+6 DS incl. Area clear bonus, `0'01"34.1`). **Chapter 3 fully CLEARED; Chapters 4 & 5 unlocked.**
+  - **Chapter 4, Area 22 `A New Threat` (CLEARED!):** 22-1 to 22-3 were already cleared; entering 22-4 `Destroyer of the Universe - 2` popped up a **`Data Download` (206MB)** dialog (`tools/ag_live_20261225_data_dl.png`). Lead approved; downloaded 102/102 files and cleared 22-4 (`Destroyer of the Universe - 2`, Rank 193, +3 DS), 22-5 (`Destroyer of the Universe - 3`, +3 DS), 22-6 (`Destroyer of the Universe - 4`, +3 DS), 22-7 (`Indomitable Human Spirit`, +3 DS), and 22-8 (`Accelerating Danger`, +6 DS incl. Area clear bonus).
+- **Before → After (part 3):** Rank `190 → 192`, Power Level `96,848 → 101,623` (passed 100k!), Dragon Stones `611 → 650` (+39, 0 spent), Zeni `91,175,518 → 92,145,685`, STA `930/110 → 899/111`.
+
+### Afternoon Prime Battle PHY & Area 23 run (2026-12-25, 14:35-16:31)
+- **Area 23 `Stop Cell's Perfect Form!` (SUPER, Team 2, Boost OFF):**
+  - 23-1 `A Cruel Twist of Fate` (+3 DS, Rank 194), 23-2 `Decisions` (+3 DS), 23-3 `Cell and Vegeta` (+3 DS), 23-4 `Contact` (+3 DS, `0'00"56.9`, 677 → 680 DS, STA 937 → 914).
+  - 23-5 `Evolution` (+3 DS, `0'03"16.9`, `story_auto.py` hung on Clear Reward dark band again — better to tap stage manually and run `play_stage.py 430 2`).
+  - 23-6 `Have the Tables Turned?!` (+3 DS, `0'01"15.4`).
+  - 23-7 `Cell's Predicament` (+3 DS, `0'02"00.6`).
+  - 23-8 `Fighting Runs in the Family`: started, stopped safely (fail-closed) when another desktop window covered the Dokkan window.
+- **Prime Battle PHY rotation (confirmed open at 14:35, `tools/ag_live_20261225_phy_list.png`):**
+  - `Bringer of Destruction and Nightmares` (0/3 → all 3 stages cleared w/ Team 5, +3 DS): 1. `Despicable Mastermind` (Z-HARD 10 STA), 2. `Unusual Villains` (Z-HARD 12 STA), 3. `Worldwide Terror` (SUPER 25 STA; Fasha `Prepared for Battle` Lv.6→7).
+  - `All-Out Earthling Warrior` (Krillin): stages 2-4 already cleared `1/1` (Krillin LR already 100%).
+  - `The Immortal Bio-Warrior` (Bio-Broly, 0/5 → all 4 stages cleared, +4 DS): 1. `Dissolution of Body and Mind` (Z-HARD 10 STA), 2. `Heart-Deprived Bio-Warrior` (Z-HARD 12 STA, Rank 194 → 195, max STA 112 restored to 957), 3. `Terrifying Biotechnology` (SUPER 25 STA; LR PHY Goku `Experienced Fighters` Lv.9→10), 4. `Extreme Stage` (SUPER 25 STA; lost 1st try w/ Team 5, **won 2nd try w/ Team 3**; Piccolo & Gohan `Z Fighters` Lv.8→9).
+- **Before → After (12:48 `ag_live_20261225_a23_after3.png` → 16:02 `ag_live_20261225_a23_7_list.png`):** Rank `194 → 195`, Power Level `104,423 → 107,673` (+3,250), Dragon Stones `677 → 696` (+19, 0 spent), Zeni `92,834,505 → 93,632,644` (+798,139), STA `937/111 → 813/112`.
+- **HiPo %:** no cards fed or activated (no dupes needed/available for incomplete units).
+
 ## 4. Which script for which job (run from `tools/`)
 
 | Job | Command |
@@ -190,3 +257,19 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) (WSA freeze, game crash, unknown sc
   without the user's OK for that exact action.
 - Unknown dialog with two buttons: Cancel. Unknown screen: stop and screenshot.
 - A win screen is not proof: reopen the board/card and read the counter.
+
+## 7. Evening status and stuck screen (2026-12-25, after the 16:31 report)
+- Latest home read (tools/ag_skill_check.png, board screen overlay): Rank 196, Power Level 108,098,
+  Zeni 93,771,874, STA 702 (max 112). Dragon Stones 696 is the last confirmed value (16:02);
+  no new count was captured after the game froze on this board.
+- Story: Area 23 through 23-7 `Cell's Predicament` is the last cleared stage. 23-8
+  `Fighting Runs in the family` and Area 24 are still pending.
+- Prime Battle PHY: all 3 events cleared (Bringer of Destruction and Nightmares,
+  All-Out Earthling Warrior, The Immortal Bio-Warrior).
+- Stuck: `God of Destruction Awakens` (Battle of Gods saga, 0/2) - the prep `START!` does not
+  begin the battle and the `More tiles` board ignores all input. Reproduced after
+  force-stop/relaunch, resume, abandon/re-enter and NORMAL/Z-HARD. Workaround: abandon and play
+  another stage/saga (Galactic Crisis) or stop and ask the lead; do not keep tapping. See
+  TROUBLESHOOTING.md #25 and SKILL.md "Known stuck screens".
+- Nothing spent: 0 Dragon Stones, no EX medals, no summons/purchases, no Boost or helper items,
+  no card feeds.

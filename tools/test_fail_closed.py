@@ -243,6 +243,37 @@ class KnownScreensStillGetTheirSafeTap(unittest.TestCase):
         self.assertEqual(screen.safe_action(im), ("stage_result", (240, 677)))
         self.assertEqual(auto.classify_image(im), ("result", (240, 677)))
 
+
+def _local_shot(name):
+    """Saved screenshots are not committed; these checks run only where they exist."""
+    p = dk.HERE / name
+    return Image.open(p).convert("RGB") if p.exists() else None
+
+
+class PrimeBattleFork(unittest.TestCase):
+    def check(self, name, label, near=None):
+        im = _local_shot(name)
+        if im is None:
+            self.skipTest(f"{name} not present")
+        got, xy = auto.classify_image(im)
+        self.assertEqual(got, label)
+        if near:
+            self.assertLess(abs(xy[0] - near[0]) + abs(xy[1] - near[1]), 15, xy)
+
+    def test_two_arrow_fork_taps_left_arrow(self):
+        self.check("ag_goku_furious_limit_move_selection_20261221.png", "n_more_tiles_fork", (165, 395))
+        self.check("claude_q9.png", "n_more_tiles_fork", (162, 387))
+
+    def test_move_cards_screen_is_not_a_fork(self):
+        self.check("ag_trunks_run9_fork_unresolved_20261221.png", "stage")
+
+    def test_busy_board_keeps_old_fork_rule(self):
+        self.check("fork1.png", "fork", (317, 397))
+
+    def test_result_on_721_capture_shifted_one_row(self):
+        # Real result screen: result_ok diff is 26 at offset 0 (limit 25), 17 at +1.
+        self.check("_bardock_run1_result.png", "result", (328, 677))
+
     def _main_result_taps(self, classified):
         taps = []
         with mock.patch.object(auto, "classify", return_value=classified), \
@@ -251,6 +282,11 @@ class KnownScreensStillGetTheirSafeTap(unittest.TestCase):
              mock.patch.object(auto.time, "sleep", no_sleep):
             auto.main(steps=3, gap=0, idle_stop=1)
         return taps
+
+    def test_main_stops_when_fork_arrow_does_not_move(self):
+        # The same arrow on screen after a tap means the tap did nothing: one tap, then stop.
+        self.assertEqual(self._main_result_taps(("n_more_tiles_fork", (165, 395))), [(165, 395)])
+        self.assertEqual(self._main_result_taps(("fork", (317, 397))), [(317, 397)])
 
     def test_main_taps_safe_action_result_coords(self):
         # both stage_result forms: main() taps the coord safe_action gave, never a fixed spot

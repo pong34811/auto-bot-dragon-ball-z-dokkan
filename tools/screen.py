@@ -8,6 +8,11 @@ from PIL import Image, ImageChops, ImageStat
 
 HERE = Path(__file__).resolve().parent
 
+# The game viewport is 480x720; a few direct captures include one extra bottom
+# row. Full WSA window captures are taller because they include the title bar,
+# which shifts every game control down from the game-local tap coordinates.
+SUPPORTED_SCREEN_SIZES = {(480, 720), (480, 721)}
+
 TEMPLATES = {
     "attempt_again": ((80, 662, 222, 694), HERE / "tpl_attempt_again.png", 35.0),
     "result_ok": ((255, 662, 402, 694), HERE / "tpl_result_ok.png", 25.0),
@@ -40,7 +45,13 @@ def match_template(im: Image.Image, name: str) -> bool:
     box, path, thresh = TEMPLATES[name]
     if not path.exists():
         return False
-    return box_diff(im, box, path) < thresh
+    if box_diff(im, box, path) < thresh:
+        return True
+    # 721-row captures are sometimes shifted down by one row (TROUBLESHOOTING D).
+    if im.height == 721:
+        x0, y0, x1, y1 = box
+        return box_diff(im, (x0, y0 + 1, x1, y1 + 1), path) < thresh
+    return False
 
 
 def _is_grey(p: tuple[int, int, int]) -> bool:
@@ -60,6 +71,8 @@ def two_button_dialog(im: Image.Image) -> int | None:
     button) to avoid false positives on character grids and team prep screens.
     Excludes the Age Restriction dialog so callers never tap Cancel or Open.
     """
+    if im.size not in SUPPORTED_SCREEN_SIZES:
+        return None
     if match_template(im, "age_restriction"):
         return None
     for y in range(380, 600, 2):
@@ -73,7 +86,7 @@ def two_button_dialog(im: Image.Image) -> int | None:
 
 
 def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
-    """Classify a 480x720 RGB screenshot and return (label, safe_tap_xy).
+    """Classify a 480x720/721 RGB game viewport and return (label, safe_tap_xy).
 
     Safety guarantees:
     - age_restriction: returns ("age_restriction", None); never taps Cancel or Open.
@@ -85,6 +98,10 @@ def safe_action(im: Image.Image) -> tuple[str, tuple[int, int] | None]:
       ONLY proof that the right button is Give Up; callers may tap OK
       (328, y) ONLY immediately after pressing No on Continue-with-Dragon-Stone.
     """
+    # Tap coordinates are game-local. Refuse full-window or cropped images so
+    # title-bar offsets and partial views can never produce a misplaced tap.
+    if im.size not in SUPPORTED_SCREEN_SIZES:
+        return "other", None
     if match_template(im, "age_restriction"):
         return "age_restriction", None
     if match_template(im, "attempt_again") and match_template(im, "result_ok"):
